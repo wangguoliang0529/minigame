@@ -29,12 +29,12 @@ git config --local user.email "wangguoliang0529@163.com"
 | --- | --- | --- | --- |
 | 原始公司邮箱 | `c6e7667` | `7e2827d` | — |
 | 临时的 noreply 占位身份 | `f0869cf` | `8199c87` | `9daf956` |
-| 最终个人公开邮箱 | `f952ba5` | `5210ea5` | `b62bb94` |
+| 最终个人公开邮箱 | `f952ba5` | `5210ea5` | `8db6b3c` |
 
 最终提交完整哈希：
 
 ```text
-b62bb94e747ddf35ad17f9dddca0354d6b9aa3ff
+8db6b3c9cf32c4dc35c19ed920a61325d08b079c
 5210ea512df68d613dd0f7bab70b25ad9daa55d0
 f952ba5ada2eb350105720381e17b8d81a1e48a0
 ```
@@ -50,6 +50,6 @@ wangguoliang <wangguoliang0529@163.com>
 - 当前全局配置仍为公司邮箱。
 - 当前仓库本地配置为 `wangguoliang0529@163.com`。
 - 身份重写后的三笔提交以及随后同步文档的提交，author 与 committer 均为该个人邮箱。
-- `git remote -v` 仍为空，未推送任何内容。
-- `docs/18`、`docs/19`、`docs/19a` 已同步到最终身份与状态。
-- QA-FG-001 已关闭；远端创建、push、真实 Actions 与 GitHub Pages 公网仍继续保持外部阻塞。
+- 发布前又使用 `filter-branch --tree-filter` 清除了历史文档中的公司邮箱字符串；本地可达历史和企业提交对象均已清理。
+- 后续公开仓库、强制更新安全历史、GitHub Actions 与 Pages 上线记录见 `docs/22-github-pages-final-report.md`。
+- QA-FG-001 已关闭。

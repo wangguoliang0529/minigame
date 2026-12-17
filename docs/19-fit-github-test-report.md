@@ -97,7 +97,7 @@ node tools/layout-fit-test.mjs --label qa-independent --output docs/qa-evidence/
 
 QA 在 `D:\codex_game\.qa-revert-temp` 创建临时本地克隆，不修改主工作树：
 
-1. 对重写前的等价提交 `7e2827d` 执行 `git revert --no-edit`，成功生成回滚提交；当前历史对应提交为 `b62bb94`。
+1. 对重写前的等价提交 `7e2827d` 执行 `git revert --no-edit`，成功生成回滚提交；当前历史对应提交为 `8db6b3c`。
 2. 执行 `npm run build`，成功生成发布目录与 ZIP。
 3. 执行 `node tools/check-html-syntax.mjs`，4 个页面通过。
 4. 删除临时克隆。
@@ -151,7 +151,7 @@ QA 在 `D:\codex_game\.qa-revert-temp` 创建临时本地克隆，不修改主�
 
 - 当前版本：`1.2.0-rc.1`
 - 当前分支：`main`
-- 身份修复后提交：`b62bb94e747ddf35ad17f9dddca0354d6b9aa3ff`
+- 身份修复后提交：`8db6b3c9cf32c4dc35c19ed920a61325d08b079c`
 - 身份修复后根提交：`f952ba5ada2eb350105720381e17b8d81a1e48a0`
 - 跟踪文件：60
 - 当前发布 ZIP：`release/funpocket-site-v1.2.0-rc.1.zip`

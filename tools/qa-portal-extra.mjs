@@ -97,6 +97,16 @@ async function evaluate(cdp, expression) {
   return response.result.value;
 }
 
+async function waitForSnapshot(cdp, predicate, timeoutMs = 1500) {
+  const deadline = Date.now() + timeoutMs;
+  let snapshot = await evaluate(cdp, `__neonSerpentTest.snapshot()`);
+  while (!predicate(snapshot) && Date.now() < deadline) {
+    await sleep(30);
+    snapshot = await evaluate(cdp, `__neonSerpentTest.snapshot()`);
+  }
+  return snapshot;
+}
+
 async function navigate(cdp, url) {
   const loaded = cdp.once("Page.loadEventFired");
   await cdp.send("Page.navigate", { url });
@@ -310,26 +320,24 @@ try {
 
   await navigate(cdp, TEST_URL);
   await startSprint(cdp);
+  const comboBefore = await evaluate(cdp, `__neonSerpentTest.snapshot().itemCount`);
   await evaluate(cdp, `__neonSerpentTest.placeItemAhead("core")`);
-  await sleep(180);
-  await sleep(4350);
-  const comboExpiry = await evaluate(cdp, `__neonSerpentTest.snapshot()`);
+  await waitForSnapshot(cdp, snapshot => snapshot.itemCount > comboBefore, 2000);
+  const comboExpiry = await waitForSnapshot(cdp, snapshot => snapshot.combo === 1, 6000);
 
   await navigate(cdp, TEST_URL);
   await evaluate(cdp, `document.querySelector('.mode-card[data-mode="wrap"]').click(); document.querySelector("#startButton").click()`);
   await sleep(80);
   await evaluate(cdp, `__neonSerpentTest.placeItemAhead("slow")`);
-  await sleep(180);
-  await sleep(7250);
-  const slowExpiry = await evaluate(cdp, `__neonSerpentTest.snapshot()`);
+  await waitForSnapshot(cdp, snapshot => snapshot.slowActive, 2000);
+  const slowExpiry = await waitForSnapshot(cdp, snapshot => !snapshot.slowActive, 9000);
 
   await navigate(cdp, TEST_URL);
   await evaluate(cdp, `document.querySelector('.mode-card[data-mode="wrap"]').click(); document.querySelector("#startButton").click()`);
   await sleep(80);
   await evaluate(cdp, `__neonSerpentTest.placeItemAhead("double")`);
-  await sleep(180);
-  await sleep(8250);
-  const doubleExpiry = await evaluate(cdp, `__neonSerpentTest.snapshot()`);
+  await waitForSnapshot(cdp, snapshot => snapshot.doubleActive, 2000);
+  const doubleExpiry = await waitForSnapshot(cdp, snapshot => !snapshot.doubleActive, 10000);
 
   await navigate(cdp, TEST_URL);
   await evaluate(cdp, `localStorage.setItem("neonSerpent.muted", "false"); location.reload()`);

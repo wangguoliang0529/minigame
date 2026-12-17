@@ -1,4 +1,4 @@
-# GitHub 变更与部署指南
+# GitHub 变更与 CloudBase 部署指南
 
 ## 1. 推荐发布链路
 
@@ -9,18 +9,18 @@ GitHub Actions CI（构建 + 门户/游戏浏览器回归）
         ↓
 合并到 main
         ↓
-Deploy GitHub Pages（构建 release/wechat-web 并发布）
+Deploy CloudBase（GitHub Actions 构建并上传 CloudBase）
         ↓
-GitHub Pages 地址 / 后续绑定自定义域名
+CloudBase 静态托管 / 后续绑定自定义域名
 ```
 
-CloudBase 当前线上地址继续保留，作为过渡和手动回滚入口。GitHub 仓库只管理 FunPocket 游戏项目，不包含工作区内其它项目、浏览器证据、ZIP 或密钥。
+GitHub 仓库只管理 FunPocket 游戏项目，不包含工作区内其它项目、浏览器证据、ZIP 或密钥。
 
 当前项目已经完成首次远端配置：
 
 ```text
 origin = https://github.com/wangguoliang0529/minigame.git
-Pages  = https://wangguoliang0529.github.io/minigame/
+CloudBase = https://uneven-firefly-d8gfbhacf285db779-1550719633.tcloudbaseapp.com/
 ```
 
 下文的首次创建步骤保留，供重新初始化仓库时参考。
@@ -92,43 +92,49 @@ git push -u origin feature/your-change
 | 文件 | 触发 | 作用 |
 | --- | --- | --- |
 | `.github/workflows/ci.yml` | push、PR、手动 | Windows runner 构建并执行门户、游戏、碰撞、触控、分享、桌面首屏回归 |
-| `.github/workflows/deploy-pages.yml` | push `main`、手动 | 构建 `release/wechat-web` 并部署 GitHub Pages |
+| `.github/workflows/deploy-cloudbase.yml` | push `main`、手动 | 构建 `release/wechat-web` 并通过 CloudBase CLI 部署到 CloudBase 静态托管 |
 
-两个工作流不需要 CloudBase Secret。不要在工作流或仓库中写入 Token、Cookie、身份证或备案材料。
+CloudBase 部署需要配置以下 GitHub Repository Secrets：
 
-## 5. 启用 GitHub Pages
+- `TCB_SECRET_ID`：腾讯云 API SecretId
+- `TCB_SECRET_KEY`：腾讯云 API SecretKey
 
-1. 打开仓库 **Settings → Pages**。
-2. 在 **Build and deployment → Source** 选择 **GitHub Actions**。
-3. 打开 **Actions → Deploy GitHub Pages**，运行 `workflow_dispatch`，或向 `main` 推送一次提交。
-4. 工作流成功后，Pages 地址通常为：
+环境 ID `uneven-firefly-d8gfbhacf285db779` 写在 workflow 中，不是密钥。不要在工作流或仓库中写入 Token、Cookie、身份证或备案材料。
+
+## 5. 启用 CloudBase 自动部署
+
+1. 打开腾讯云控制台 → 访问管理 → API 密钥管理，创建 SecretId/SecretKey。
+2. 打开 GitHub 仓库 **Settings → Secrets and variables → Actions**。
+3. 新建 Repository secrets：`TCB_SECRET_ID`、`TCB_SECRET_KEY`。
+4. 打开 **Actions → Deploy CloudBase**，运行 `workflow_dispatch`，或向 `main` 推送一次提交。
+5. 工作流成功后访问：
 
 ```text
-https://<GitHub用户名>.github.io/<仓库名>/
+https://uneven-firefly-d8gfbhacf285db779-1550719633.tcloudbaseapp.com/
 ```
 
-项目全部使用相对路径，可以部署在域名根路径或 `/<仓库名>/` 子路径。
+未配置密钥时 workflow 会显示 warning 并跳过部署，避免伪造成功；配置后同一工作流会执行 CloudBase CLI 登录、上传和公网烟雾检查。
 
 ## 6. 绑定 `funpocket.site`
 
-确认 GitHub Pages 默认地址正常后，在 **Settings → Pages → Custom domain** 填写主域名，例如：
+CloudBase 主入口正常后，可在腾讯云 CloudBase/HTTP 网关中绑定主域名，例如：
 
 ```text
 funpocket.site
 ```
 
-保存后 GitHub 会检查 DNS，并提供需要配置的目标。DNS 在腾讯云 DNSPod 中修改，不在 Actions 中自动修改。
+DNS 在腾讯云 DNSPod 中修改，不在 Actions 中自动修改。当前 CloudBase 免费体验版不支持自定义域名，需要先按控制台说明升级套餐并完成 ICP 备案。
 
 常见配置思路：
 
 | 主机记录 | 类型 | 指向 |
 | --- | --- | --- |
-| `www` | CNAME | `<GitHub用户名>.github.io` |
-| `@` | A / ALIAS / ANAME | GitHub Pages 在 Custom domain 页面给出的地址或官方公布地址 |
+| `www` | CNAME | CloudBase 控制台给出的目标 |
+| `@` | CNAME/ALIAS | CloudBase 控制台给出的目标 |
 
-实际记录值以 GitHub 当时提示为准。DNS 生效后，在 Pages 页面启用 **Enforce HTTPS**。如果使用自定义域名，GitHub Pages 可能向仓库写入 `CNAME` 文件；届时提交该文件属于正常配置变更。
+实际记录值以 CloudBase 当时提示为准。DNS 生效后启用 HTTPS。
 
-GitHub Pages 是境外托管服务。中国大陆网络和微信内访问速度需要实测；若要保持国内托管并使用 `funpocket.site`，仍需另行确认 ICP 备案与托管平台接入要求。不要把 GitHub Pages 配置误认为 ICP 备案。
+GitHub Pages 当前保留为备用入口，不再作为 push 自动部署目标。
 
 ## 7. 构建与本地复现 CI
 
@@ -160,7 +166,8 @@ npm run test:ci
 ## 8. 失败排查
 
 - **Checkout 失败**：检查仓库地址、登录状态和默认分支。
-- **Pages deploy 403/404**：确认 Settings → Pages 的 Source 是 GitHub Actions，并检查工作流 `pages: write`、`id-token: write` 权限。
+- **CloudBase deploy 被跳过**：配置 `TCB_SECRET_ID`、`TCB_SECRET_KEY` 两个 Repository Secrets 后重新运行工作流。
+- **CloudBase login/upload 失败**：检查 SecretId/SecretKey 是否有效、是否具备 CloudBase/对象存储部署权限，以及环境 ID 是否正确。
 - **Chrome 测试找不到浏览器**：在 workflow 或本机设置 `CHROME_PATH`，Windows runner 默认路径通常是 `C:\Program Files\Google\Chrome\Application\chrome.exe`。
 - **测试端口占用**：关闭残留 Chrome 或旧预览进程；CI 每次使用全新 runner。
 - **入口显示 404**：确认上传产物是 `release/wechat-web`，且根目录含 `index.html`，子目录含 `games/neon-serpent/index.html` 与 `games/stickman-breakout/index.html`。
@@ -179,7 +186,7 @@ git push origin main
 
 `git revert` 会产生新的回滚提交，不重写历史，并自动触发新的 CI 与 Pages 部署。紧急情况下也可以在 GitHub Actions 中重新运行上一个成功提交对应的部署，或将分支重置操作放到新 PR 中完成。
 
-### CloudBase 过渡回滚
+### CloudBase 自动部署回滚
 
 CloudBase 静态托管保留部署版本历史。需要紧急恢复旧线上版本时，可在 CloudBase 控制台选择上一个成功版本重新部署；该操作与 GitHub PR 流程独立记录。
 

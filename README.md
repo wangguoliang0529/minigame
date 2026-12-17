@@ -4,7 +4,7 @@
 
 当前版本：`1.3.0-rc.1`
 
-当前状态：GitHub Pages 已自动发布门户与两款可玩游戏；CloudBase 旧地址保留为过渡入口。
+当前状态：GitHub Actions 会自动构建、测试并部署到腾讯云 CloudBase；GitHub Pages 保留为备用静态入口。
 
 ## 直接运行
 
@@ -71,10 +71,10 @@ GitHub 仓库与当前主发布入口：
 
 ```text
 https://github.com/wangguoliang0529/minigame
-https://wangguoliang0529.github.io/minigame/
+https://uneven-firefly-d8gfbhacf285db779-1550719633.tcloudbaseapp.com/
 ```
 
-`funpocket.site` 自定义域名尚未绑定。CloudBase 旧地址仍保留上一版门户，GitHub Pages 为当前自动发布主渠道。
+`funpocket.site` 自定义域名尚未绑定。CloudBase 默认域名为自动部署主入口；GitHub Pages 当前保留上一版备用入口。
 
 ## 自动化测试
 
@@ -108,7 +108,7 @@ codex_game/
 ├─ VERSION                         当前候选版本
 ├─ THIRD_PARTY_NOTICES.md          第三方资源声明
 ├─ docs/                           需求、设计、测试、验收和发布文档
-├─ .github/workflows/              CI 与 GitHub Pages 自动部署
+├─ .github/workflows/              CI 与 CloudBase 自动部署
 ├─ tools/                          构建、浏览器回归与结构检查
 └─ release/                        本地生成、不会提交 Git 的发布产物
 ```

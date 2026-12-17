@@ -1,0 +1,74 @@
+name: Deploy CloudBase
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudbase-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy to CloudBase
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      TCB_ENV_ID: uneven-firefly-d8gfbhacf285db779
+      TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID }}
+      TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Build static release
+        run: npm run build
+
+      - name: Check inline scripts and routes
+        run: npm run check:syntax
+
+      - name: Check CloudBase credentials
+        id: credentials
+        shell: pwsh
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:TCB_SECRET_ID) -or [string]::IsNullOrWhiteSpace($env:TCB_SECRET_KEY)) {
+            Write-Host "::warning title=CloudBase deploy skipped::Configure TCB_SECRET_ID and TCB_SECRET_KEY in GitHub Actions secrets."
+            "ready=false" >> $env:GITHUB_OUTPUT
+          } else {
+            "ready=true" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: Install CloudBase CLI
+        if: steps.credentials.outputs.ready == 'true'
+        run: npm install --global @cloudbase/cli
+
+      - name: Login to CloudBase
+        if: steps.credentials.outputs.ready == 'true'
+        shell: pwsh
+        run: tcb login --apiKeyId $env:TCB_SECRET_ID --apiKey $env:TCB_SECRET_KEY
+
+      - name: Deploy to CloudBase static hosting
+        if: steps.credentials.outputs.ready == 'true'
+        shell: pwsh
+        run: tcb hosting deploy ./release/wechat-web / -e $env:TCB_ENV_ID
+
+      - name: Smoke test CloudBase
+        if: steps.credentials.outputs.ready == 'true'
+        shell: pwsh
+        run: |
+          $response = Invoke-WebRequest -Uri "https://uneven-firefly-d8gfbhacf285db779-1550719633.tcloudbaseapp.com/?v=${{ github.run_id }}" -UseBasicParsing
+          if ($response.StatusCode -ne 200 -or $response.Content -notmatch "FunPocket 游戏厅") {
+            throw "CloudBase smoke test failed"
+          }
+          Write-Host "CloudBase smoke test passed"

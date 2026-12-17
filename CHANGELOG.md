@@ -18,7 +18,8 @@
 
 - 门户游戏数量、选择详情、动作分类筛选和开始跳转改为双游戏数据驱动。
 - 构建与语法检查扩展为门户、两款源游戏及三份发布页面。
-- GitHub Actions CI 新增火柴人专项回归，Pages 自动部署两个游戏子路径。
+- GitHub Actions CI 新增火柴人专项回归；主发布流水线改为构建后通过 CloudBase CLI 自动上传腾讯云静态托管。
+- GitHub Pages 工作流退役并保留既有 Pages 站点作为备用入口。
 - 版本更新为 `1.3.0-rc.1`。
 
 ### Verification

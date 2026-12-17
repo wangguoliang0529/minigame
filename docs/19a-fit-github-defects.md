@@ -15,7 +15,7 @@
 - **严重级别**：P1（公开前的隐私风险）
 - **所属项**：FIT-GH-AC-023
 - **状态**：已关闭-回归通过
-- **证据**：`git show -s` 显示两笔提交的 author 与 committer 均为 `wangguoliang <[redacted-enterprise-email]>`：
+- **证据**：`git show -s` 显示两笔提交的 author 与 committer 均为 `wangguoliang <原企业邮箱（已脱敏）>`：
   - `c6e7667bcceac5cb9654cd290b30018c2a59cdf7`
   - `7e2827da5a790916a228048bf194b2706b7e7be0`
 - **影响**：GitHub 免费 Pages 通常要求仓库公开；push 后企业邮箱会写入公开提交历史，可能被采集。

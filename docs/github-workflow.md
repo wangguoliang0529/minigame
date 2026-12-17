@@ -123,7 +123,7 @@ GitHub Pages 是境外托管服务。中国大陆网络和微信内访问速度�
 
 ## 7. 构建与本地复现 CI
 
-本机要求 Node.js 20+、Google Chrome。Chrome 不在默认位置时设置：
+本机要求 Node.js 22+（CI 使用 Node.js 24）、Google Chrome。Chrome 不在默认位置时设置：
 
 ```powershell
 $env:CHROME_PATH = "C:\Path\To\chrome.exe"

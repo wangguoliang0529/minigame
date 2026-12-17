@@ -15,6 +15,6 @@
     "test:ci": "npm run build && npm run check:syntax && npm run test:portal && npm run test:game && npm run test:targeted && npm run test:extra && npm run test:share && npm run test:layout"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }

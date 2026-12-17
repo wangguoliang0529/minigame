@@ -102,7 +102,7 @@ GitHub 仓库只管理 FunPocket/FunPocket 游戏项目文件，不提交工作�
 
 - 触发：`push`、`pull_request`、`workflow_dispatch`。
 - Runner：`windows-latest`，与现有 Chrome/CDP 测试脚本环境一致。
-- Node.js 20。
+- Node.js 24（测试脚本使用 Node.js 内置 WebSocket）。
 - 执行构建：`node tools/build-wechat-web.mjs`。
 - 执行页面语法/结构检查。
 - 执行门户回归：`node tools/portal-test.mjs`。

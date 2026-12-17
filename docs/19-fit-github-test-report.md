@@ -25,7 +25,7 @@
 | --- | --- |
 | 系统 | Windows |
 | 浏览器 | Google Chrome Headless + CDP |
-| Node.js | v24.14.0（本机）；工作流配置 Node 20 |
+| Node.js | v24.14.0（本机）；工作流初版配置 Node 20，Actions 首跑后已修正为 Node 24 |
 | 桌面视口 | 1280×800、1366×768 |
 | 手机视口 | 375×812 |
 | 门户 | `file:///D:/codex_game/index.html` |
@@ -132,7 +132,7 @@ QA 在 `D:\codex_game\.qa-revert-temp` 创建临时本地克隆，不修改主�
 | FIT-GH-AC-022 | P0 | 通过 | 分支 `main`，两笔项目提交，工作区干净 |
 | FIT-GH-AC-023 | P0 | 通过 | 修复后所有提交 author/committer 均为本仓库公开身份 `wangguoliang <wangguoliang0529@163.com>`，不再含企业邮箱或 noreply 占位地址 |
 | FIT-GH-AC-024 | P1 | 通过 | `release/`、ZIP、证据目录均未被 `git ls-files` 跟踪 |
-| FIT-GH-AC-025 | P0 | 通过 | `ci.yml`：push/PR/manual，windows-latest，Node 20 |
+| FIT-GH-AC-025 | P0 | 通过 | `ci.yml`：push/PR/manual，windows-latest；首跑暴露 Node 20 缺少全局 WebSocket，现已升级 Node 24 |
 | FIT-GH-AC-026 | P0 | 通过 | CI 含 build、syntax、portal、game、targeted、extra、share、layout |
 | FIT-GH-AC-027 | P0 | 通过 | `rg` 未发现硬编码 `D:/codex_game`；`CHROME_PATH` 已统一支持 |
 | FIT-GH-AC-028 | P0 | 通过 | Pages workflow 权限、concurrency、environment、main/manual 均存在 |

@@ -55,7 +55,7 @@
 
 | 编号 | 优先级 | 验收项 | 操作步骤 | 预期结果 | 状态/证据 |
 | --- | --- | --- | --- | --- | --- |
-| FIT-GH-AC-025 | P0 | CI 工作流存在 | 检查 `.github/workflows/ci.yml` | 具名、可读，触达 push/PR/manual，使用 windows-latest 和 Node 20 | 未测 |
+| FIT-GH-AC-025 | P0 | CI 工作流存在 | 检查 `.github/workflows/ci.yml` | 具名、可读，触达 push/PR/manual，使用 windows-latest 和 Node 24 | 未测 |
 | FIT-GH-AC-026 | P0 | CI 构建与测试步骤完整 | 检查 CI YAML | 包含构建、语法检查、门户回归、游戏核心回归、定向回归、补充回归和分享测试 | 未测 |
 | FIT-GH-AC-027 | P0 | 路径可移植 | 扫描测试脚本和 CI | 不写死 `D:/codex_game`，从脚本相对位置生成 file URL；支持 `CHROME_PATH` | 未测 |
 | FIT-GH-AC-028 | P0 | Pages 工作流存在 | 检查 `.github/workflows/deploy-pages.yml` | push main/manual，具备 pages/id-token 权限、concurrency 和部署 environment | 未测 |

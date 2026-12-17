@@ -197,8 +197,8 @@ try {
       width: innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
       nav,
-      playable: [...document.querySelectorAll('[data-kind="playable"]')].filter(card => !card.hidden).length,
-      upcoming: [...document.querySelectorAll('[data-kind="upcoming"]')].filter(card => !card.hidden).length,
+      playable: [...document.querySelectorAll('[data-kind="playable"]')].filter(card => getComputedStyle(card).display !== "none").length,
+      upcoming: [...document.querySelectorAll('[data-kind="upcoming"]')].filter(card => getComputedStyle(card).display !== "none").length,
       startDisabled: document.querySelector("#startButton").disabled,
       startLabel: document.querySelector("#startButtonLabel").textContent,
       selectionTitle: document.querySelector("#selectionTitle").textContent,
@@ -207,6 +207,7 @@ try {
       scriptSrcs: [...document.scripts].filter(script => script.src).length,
       styleLinks: [...document.querySelectorAll('link[rel="stylesheet"]')].length,
       testBridge: typeof window.__neonSerpentTest,
+      decorativeEnglish: /POCKET-SIZED PLAY|CURATED LIBRARY|YOUR SELECTION|FEATURED|READY|COMING SOON/.test(document.body.innerText),
       reducedMotionRule: [...document.styleSheets].some(sheet => {
         try { return [...sheet.cssRules].some(rule => rule.conditionText?.includes("prefers-reduced-motion")); }
         catch { return false; }
@@ -215,17 +216,18 @@ try {
   })()`);
   record("PORTAL-AC-001/002/003", "根入口、品牌与导航", initial.title.includes("FunPocket") && initial.nav.length === 5 && initial.nav[0].current === "page", initial, "P0", "portal-desktop.png");
   record("PORTAL-AC-004", "首页显示完整游戏库", initial.playable === 2 && initial.upcoming === 2, initial, "P0");
-  record("PORTAL-AC-007", "初始未选择且开始禁用", initial.startDisabled && initial.panelSelected === "false" && initial.selectionTitle === "等待选择", initial, "P0");
+  record("PORTAL-AC-007", "初始未选择且开始禁用", initial.startDisabled && initial.panelSelected === "false" && initial.selectionTitle === "请选择游戏", initial, "P0");
   record("PORTAL-AC-011/025", "离线无外部依赖且普通入口无测试桥", initial.externalResources.length === 0 && initial.scriptSrcs === 0 && initial.styleLinks === 0 && initial.testBridge === "undefined", initial, "P0");
   record("PORTAL-AC-013", "桌面布局无横向溢出", initial.scrollWidth <= initial.width, initial, "P0");
   record("PORTAL-AC-016", "减少动态效果规则", initial.reducedMotionRule, initial, "P2");
+  record("UI-AC-002", "减少装饰性英文", initial.decorativeEnglish === false, initial, "P0");
 
   const competitive = await evaluate(cdp, `(() => {
     document.querySelector('[data-filter="competitive"]').click();
     return {
       current: document.querySelector('.nav-button[aria-current="page"]')?.dataset.filter,
-      playable: [...document.querySelectorAll('[data-kind="playable"]')].filter(card => !card.hidden).length,
-      upcoming: [...document.querySelectorAll('[data-kind="upcoming"]')].filter(card => !card.hidden).length,
+      playable: [...document.querySelectorAll('[data-kind="playable"]')].filter(card => getComputedStyle(card).display !== "none").length,
+      upcoming: [...document.querySelectorAll('[data-kind="upcoming"]')].filter(card => getComputedStyle(card).display !== "none").length,
       title: document.querySelector("#filterTitle").textContent,
       summary: document.querySelector("#filterSummary").textContent
     };
@@ -234,12 +236,12 @@ try {
 
   const action = await evaluate(cdp, `(() => {
     document.querySelector('[data-filter="action"]').click();
-    const visible = [...document.querySelectorAll('[data-kind="playable"]')].filter(card => !card.hidden);
+    const visible = [...document.querySelectorAll('[data-kind="playable"]')].filter(card => getComputedStyle(card).display !== "none");
     return {
       current: document.querySelector('.nav-button[aria-current="page"]')?.dataset.filter,
       playable: visible.length,
       visibleIds: visible.map(card => card.dataset.gameId),
-      upcoming: [...document.querySelectorAll('[data-kind="upcoming"]')].filter(card => !card.hidden).length,
+      upcoming: [...document.querySelectorAll('[data-kind="upcoming"]')].filter(card => getComputedStyle(card).display !== "none").length,
       title: document.querySelector("#filterTitle").textContent,
       summary: document.querySelector("#filterSummary").textContent
     };
@@ -250,13 +252,13 @@ try {
     document.querySelector('[data-filter="upcoming"]').click();
     return {
       current: document.querySelector('.nav-button[aria-current="page"]')?.dataset.filter,
-      playable: [...document.querySelectorAll('[data-kind="playable"]')].filter(card => !card.hidden).length,
-      upcoming: [...document.querySelectorAll('[data-kind="upcoming"]')].filter(card => !card.hidden).length,
+      playable: [...document.querySelectorAll('[data-kind="playable"]')].filter(card => getComputedStyle(card).display !== "none").length,
+      upcoming: [...document.querySelectorAll('[data-kind="upcoming"]')].filter(card => getComputedStyle(card).display !== "none").length,
       startDisabled: document.querySelector("#startButton").disabled,
       selectionTitle: document.querySelector("#selectionTitle").textContent
     };
   })()`);
-  record("PORTAL-AC-006/012", "即将上线筛选并清除选择", upcoming.current === "upcoming" && upcoming.playable === 0 && upcoming.upcoming === 2 && upcoming.startDisabled && upcoming.selectionTitle === "等待选择", upcoming, "P1");
+  record("PORTAL-AC-006/012", "即将上线筛选并清除选择", upcoming.current === "upcoming" && upcoming.playable === 0 && upcoming.upcoming === 2 && upcoming.startDisabled && upcoming.selectionTitle === "请选择游戏", upcoming, "P1");
   await screenshot(cdp, "portal-upcoming.png");
 
   await evaluate(cdp, `document.querySelector('[data-filter="competitive"]').click()`);

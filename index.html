@@ -1543,6 +1543,764 @@
       }
     }
   </style>
+  <style id="clean-theme">
+    [hidden] {
+      display: none !important;
+    }
+
+    :root {
+      --bg: #07111b;
+      --panel: #0d1a28;
+      --panel-strong: #0f2030;
+      --line: rgba(155, 202, 223, 0.14);
+      --line-strong: rgba(111, 234, 229, 0.52);
+      --cyan: #69e8e3;
+      --green: #91f2bc;
+      --lime: #d7ef8f;
+      --gold: #ffcd75;
+      --orange: #ffb16c;
+      --pink: #ff72be;
+      --violet: #a99dff;
+      --text: #eef8f6;
+      --muted: #8ea3b2;
+      --muted-2: #607888;
+      --danger: #ff607a;
+      --radius: 20px;
+    }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      color: var(--text);
+      background:
+        radial-gradient(circle at 16% 0%, rgba(69, 194, 205, 0.09), transparent 30rem),
+        linear-gradient(180deg, #08131f 0%, #07111b 48%, #060e17 100%);
+    }
+
+    body::before {
+      opacity: 0.2;
+      background-size: 48px 48px;
+    }
+
+    .shell {
+      width: min(1260px, calc(100% - 40px));
+      padding-bottom: 24px;
+    }
+
+    .site-header {
+      min-height: 68px;
+      padding: 10px 0;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 20px;
+      border-bottom: 1px solid rgba(155, 202, 223, 0.1);
+    }
+
+    .brand {
+      gap: 11px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(105, 232, 227, 0.28);
+      border-radius: 13px;
+      background: rgba(105, 232, 227, 0.08);
+      box-shadow: none;
+    }
+
+    .brand-mark svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .brand-copy strong {
+      font-size: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-copy small {
+      margin-top: 2px;
+      color: #718997;
+      font-size: 9px;
+      letter-spacing: 0.06em;
+    }
+
+    .top-nav {
+      justify-self: center;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid rgba(155, 202, 223, 0.1);
+      border-radius: 15px;
+      background: rgba(14, 31, 46, 0.72);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-button {
+      min-height: 36px;
+      padding: 0 16px;
+      border-radius: 11px;
+      color: #a7bac7;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .nav-button:hover {
+      color: #f1ffff;
+      background: rgba(255, 255, 255, 0.045);
+      transform: none;
+    }
+
+    .nav-button[aria-current="page"] {
+      color: #082027;
+      background: var(--cyan);
+      box-shadow: none;
+    }
+
+    .header-status {
+      min-height: 34px;
+      padding: 0 12px;
+      border: 1px solid rgba(145, 242, 188, 0.13);
+      border-radius: 999px;
+      color: #b9d6cf;
+      background: rgba(145, 242, 188, 0.055);
+      font-size: 10px;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    main {
+      padding-top: 18px;
+    }
+
+    .hero {
+      min-height: 226px;
+      padding: 28px 34px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.7fr);
+      gap: 34px;
+      border-color: rgba(155, 202, 223, 0.13);
+      border-radius: 24px;
+      background: linear-gradient(120deg, #0d1d2c 0%, #0b1826 60%, #101d2d 100%);
+      box-shadow: none;
+    }
+
+    .hero::before,
+    .hero::after {
+      display: none;
+    }
+
+    .hero-copy {
+      justify-content: center;
+    }
+
+    .eyebrow {
+      margin-bottom: 10px;
+      color: #82d8d7;
+      font-family: inherit;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: none;
+    }
+
+    .eyebrow::before {
+      width: 18px;
+    }
+
+    .hero h1 {
+      max-width: none;
+      font-size: clamp(43px, 4.8vw, 62px);
+      letter-spacing: -0.055em;
+      line-height: 1.04;
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+      background: none;
+      filter: none;
+    }
+
+    .hero-lead {
+      max-width: 660px;
+      margin: 11px 0 17px;
+      color: #9eb3c0;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      gap: 12px;
+    }
+
+    .primary-link {
+      min-height: 44px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 12px;
+      color: #082127;
+      background: var(--cyan);
+      box-shadow: none;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .primary-link:hover {
+      background: #82f2ed;
+      box-shadow: none;
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      color: #8da3b2;
+      font-size: 10px;
+    }
+
+    .hero-note kbd {
+      border: 0;
+      color: var(--cyan);
+      background: rgba(105, 232, 227, 0.09);
+    }
+
+    .hero-stage {
+      min-height: 168px;
+      padding: 15px 16px 13px;
+      align-self: stretch;
+      border-color: rgba(155, 202, 223, 0.13);
+      border-radius: 18px;
+      background:
+        linear-gradient(rgba(105, 232, 227, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(105, 232, 227, 0.04) 1px, transparent 1px),
+        #091622;
+      background-size: 24px 24px;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .hero-stage::before,
+    .hero-stage::after {
+      display: none;
+    }
+
+    .stage-head {
+      color: #78909e;
+      font-family: inherit;
+      font-size: 9px;
+      letter-spacing: 0.06em;
+    }
+
+    .stage-head strong {
+      color: var(--green);
+      letter-spacing: 0;
+    }
+
+    .stage-playfield {
+      height: 88px;
+    }
+
+    .stage-snake i {
+      box-shadow: 0 0 12px rgba(145, 242, 188, 0.18);
+    }
+
+    .stage-caption {
+      padding-top: 6px;
+    }
+
+    .stage-caption small {
+      font-size: 8px;
+    }
+
+    .stage-caption strong {
+      font-size: 14px;
+    }
+
+    .promise-strip {
+      display: none;
+    }
+
+    #library {
+      margin-top: 22px;
+    }
+
+    .section-head {
+      min-height: 46px;
+      margin-bottom: 13px;
+      align-items: flex-end;
+    }
+
+    .section-title small {
+      margin-bottom: 2px;
+      color: #6f8998;
+      font-family: inherit;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: none;
+    }
+
+    .section-title span {
+      font-size: 28px;
+      letter-spacing: -0.035em;
+    }
+
+    .section-summary {
+      max-width: 500px;
+      color: #78909f;
+      font-size: 10px;
+    }
+
+    .library-layout {
+      grid-template-columns: minmax(0, 1fr) 318px;
+      gap: 18px;
+    }
+
+    .game-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+      align-content: start;
+    }
+
+    .game-card {
+      min-height: 294px;
+      border-color: rgba(155, 202, 223, 0.13);
+      border-radius: 18px;
+      background: #0c1926;
+      box-shadow: none;
+    }
+
+    button.game-card:hover {
+      border-color: rgba(105, 232, 227, 0.36);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      transform: translateY(-2px);
+    }
+
+    button.game-card[aria-pressed="true"] {
+      border-color: rgba(105, 232, 227, 0.72);
+      background: #0d1d2c;
+      box-shadow: 0 0 0 1px rgba(105, 232, 227, 0.12);
+    }
+
+    button.game-card[aria-pressed="true"]::after {
+      top: 12px;
+      left: 12px;
+      width: 25px;
+      height: 25px;
+      border: 0;
+      border-radius: 8px;
+      color: #071d23;
+      background: var(--cyan);
+      box-shadow: none;
+    }
+
+    .game-cover {
+      height: 145px;
+      border-bottom-color: rgba(155, 202, 223, 0.1);
+    }
+
+    .cover-badge {
+      top: 11px;
+      right: 11px;
+      padding: 5px 8px;
+      border: 0;
+      color: #a4f4c5;
+      background: rgba(7, 18, 27, 0.72);
+      font-size: 8px;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+    }
+
+    .game-body {
+      padding: 14px 15px 15px;
+    }
+
+    .game-meta {
+      margin-bottom: 6px;
+      color: #74cfce;
+      font-family: inherit;
+      font-size: 9px;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .game-meta i {
+      display: none;
+    }
+
+    .game-body h3 {
+      margin-bottom: 6px;
+      font-size: 21px;
+      letter-spacing: -0.025em;
+    }
+
+    .game-body p {
+      margin-bottom: 10px;
+      color: #8fa2af;
+      font-size: 10.5px;
+      line-height: 1.5;
+    }
+
+    .tag-row {
+      gap: 5px;
+    }
+
+    .tag {
+      padding: 4px 7px;
+      border-color: rgba(155, 202, 223, 0.11);
+      color: #93a8b6;
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 8px;
+    }
+
+    .game-card.upcoming {
+      display: grid;
+      min-height: 62px;
+      height: 62px;
+      padding: 0;
+      grid-template-columns: 72px minmax(0, 1fr);
+      opacity: 1;
+      border-radius: 14px;
+      background: rgba(10, 24, 37, 0.7);
+    }
+
+    .game-card.upcoming .game-cover {
+      width: 72px;
+      height: 62px;
+      border-right: 1px solid rgba(155, 202, 223, 0.08);
+      border-bottom: 0;
+      background: #0a1622;
+    }
+
+    .game-card.upcoming .cover-badge,
+    .game-card.upcoming .tag-row {
+      display: none;
+    }
+
+    .game-card.upcoming .placeholder-art {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: #607887;
+    }
+
+    .game-card.upcoming .game-body {
+      display: block;
+      padding: 10px 12px;
+    }
+
+    .game-card.upcoming .game-meta {
+      margin-bottom: 2px;
+      color: #b6a56e;
+      font-size: 8px;
+    }
+
+    .game-card.upcoming .game-body h3 {
+      margin: 0 0 2px;
+      font-size: 14px;
+    }
+
+    .game-card.upcoming .game-body p {
+      display: none;
+    }
+
+    .selection-panel {
+      top: 84px;
+      min-height: 294px;
+      padding: 20px;
+      border-color: rgba(155, 202, 223, 0.14);
+      border-radius: 18px;
+      background: #0d1b2a;
+      box-shadow: none;
+    }
+
+    .selection-panel::before {
+      display: none;
+    }
+
+    .selection-panel[data-selected="true"] {
+      border-color: rgba(105, 232, 227, 0.3);
+      box-shadow: none;
+    }
+
+    .panel-kicker {
+      margin-bottom: 6px;
+      color: #6f8998;
+      font-family: inherit;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: none;
+    }
+
+    .selection-title {
+      margin: 0 0 8px;
+      font-size: 25px;
+      letter-spacing: -0.035em;
+    }
+
+    .selection-description {
+      min-height: 46px;
+      margin: 0 0 14px;
+      color: #90a4b2;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .start-button {
+      min-height: 46px;
+      margin-bottom: 11px;
+      border: 0;
+      border-radius: 12px;
+      color: #082026;
+      background: var(--cyan);
+      box-shadow: none;
+      font-size: 13px;
+    }
+
+    .start-button:hover:not(:disabled) {
+      background: #82f2ed;
+      box-shadow: none;
+      transform: translateY(-1px);
+    }
+
+    .start-button:disabled {
+      border: 1px solid rgba(155, 202, 223, 0.11);
+      color: #607685;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .selection-status {
+      display: flex;
+      margin: 0 0 11px;
+      align-items: center;
+      gap: 7px;
+      color: #a8c2c8;
+      font-size: 10px;
+    }
+
+    .selection-status .status-dot {
+      flex: 0 0 auto;
+    }
+
+    .selection-data {
+      display: grid;
+      margin: 0;
+      padding: 0;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      list-style: none;
+    }
+
+    .selection-data[hidden] {
+      display: none;
+    }
+
+    .selection-data li {
+      display: grid;
+      min-width: 0;
+      padding: 9px 4px;
+      place-items: center;
+      border: 1px solid rgba(155, 202, 223, 0.09);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.022);
+    }
+
+    .selection-data strong {
+      color: #dcf9f6;
+      font-size: 15px;
+    }
+
+    .selection-data span {
+      margin-top: 2px;
+      color: #708895;
+      font-size: 8px;
+    }
+
+    .selection-visual,
+    .selection-footnote {
+      display: none;
+    }
+
+    .shelf-note {
+      margin-top: 14px;
+      padding: 0 2px;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    .shelf-note strong {
+      color: #88a0ae;
+      font-size: 11px;
+    }
+
+    .shelf-note p {
+      display: none;
+    }
+
+    .note-code {
+      display: none;
+    }
+
+    footer {
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(155, 202, 223, 0.08);
+      color: #566e7d;
+      font-size: 8px;
+    }
+
+    @media (max-width: 980px) {
+      .site-header {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .top-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: stretch;
+        justify-content: flex-start;
+      }
+
+      .hero {
+        grid-template-columns: 1fr 280px;
+      }
+
+      .library-layout {
+        grid-template-columns: minmax(0, 1fr) 286px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(100% - 24px, 620px);
+      }
+
+      .site-header {
+        gap: 8px 10px;
+        padding: 10px 0 9px;
+      }
+
+      .header-status {
+        min-height: 31px;
+        padding: 0 9px;
+        font-size: 8px;
+      }
+
+      .top-nav {
+        margin: 0 -12px;
+        padding: 4px 12px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+      }
+
+      .nav-button {
+        min-height: 35px;
+        padding: 0 13px;
+      }
+
+      main {
+        padding-top: 14px;
+      }
+
+      .hero {
+        padding: 25px 20px 20px;
+        grid-template-columns: 1fr;
+        gap: 17px;
+        border-radius: 21px;
+      }
+
+      .hero h1 {
+        font-size: clamp(39px, 13vw, 56px);
+      }
+
+      .hero-lead {
+        margin: 10px 0 15px;
+        font-size: 12px;
+      }
+
+      .hero-stage {
+        min-height: 142px;
+        padding: 12px 14px;
+      }
+
+      .stage-playfield {
+        height: 72px;
+      }
+
+      #library {
+        margin-top: 24px;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .section-summary {
+        text-align: left;
+      }
+
+      .library-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .game-card {
+        min-height: 300px;
+      }
+
+      .game-cover {
+        height: 154px;
+      }
+
+      .game-card.upcoming {
+        height: 62px;
+        min-height: 62px;
+      }
+
+      .game-card.upcoming .game-cover {
+        height: 62px;
+      }
+
+      .selection-panel {
+        position: static;
+        min-height: 0;
+      }
+
+      .shelf-note {
+        align-items: flex-start;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header-status {
+        display: none;
+      }
+
+      .site-header {
+        grid-template-columns: 1fr;
+      }
+
+      .top-nav {
+        grid-column: 1;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="shell">
@@ -1558,7 +2316,7 @@
         </span>
         <span class="brand-copy">
           <strong>FunPocket 游戏厅</strong>
-          <small>FUNPOCKET ARCADE</small>
+          <small>轻量网页游戏</small>
         </span>
       </a>
 
@@ -1572,31 +2330,31 @@
 
       <div class="header-status" aria-label="服务状态正常">
         <span class="status-dot"></span>
-        即点即玩 · 无需安装
+        2 款可玩 · 即点即玩
       </div>
     </header>
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="eyebrow">Pocket-sized play</div>
-          <h1 id="hero-title">把快乐，<br><span>装进口袋。</span></h1>
+          <div class="eyebrow">轻量网页游戏集合</div>
+          <h1 id="hero-title">挑一款，<span>马上开玩</span></h1>
           <p class="hero-lead">
-            轻量、即点即玩的网页游戏集合。不用下载，不用等待，从导航里挑一款喜欢的游戏，选好就开玩。
+            无需下载、无需安装。选好游戏，点击开始，马上进入游戏。
           </p>
           <div class="hero-actions">
             <a class="primary-link" href="#library">
               浏览游戏
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"></path></svg>
             </a>
-            <span class="hero-note"><kbd>2</kbd> 款现已可玩，更多正在筹备</span>
+            <span class="hero-note"><kbd>2</kbd> 款可玩 · 本地存档 · 无需安装</span>
           </div>
         </div>
 
         <div class="hero-stage" aria-hidden="true">
           <div class="stage-head">
-            <span>FEATURED / 01</span>
-            <strong>READY</strong>
+            <span>本周推荐</span>
+            <strong>在线可玩</strong>
           </div>
           <div class="stage-playfield">
             <div class="stage-snake">
@@ -1608,7 +2366,7 @@
           </div>
           <div class="stage-caption">
             <div>
-              <small>本周推荐</small>
+              <small>竞技与动作</small>
               <strong>霓光蛇潮</strong>
             </div>
             <small>竞技挑战 · 3 模式</small>
@@ -1616,24 +2374,9 @@
         </div>
       </section>
 
-      <section class="promise-strip" aria-label="游戏厅特点">
-        <div class="promise">
-          <span class="promise-icon">⚡</span>
-          <div><strong>即点即玩</strong><span>打开页面就能进入游戏</span></div>
-        </div>
-        <div class="promise">
-          <span class="promise-icon">◎</span>
-          <div><strong>无需安装</strong><span>手机和电脑浏览器都能运行</span></div>
-        </div>
-        <div class="promise">
-          <span class="promise-icon">◇</span>
-          <div><strong>本地存档</strong><span>最高分和设置保存在当前浏览器</span></div>
-        </div>
-      </section>
-
       <section id="library" aria-labelledby="library-title">
         <div class="section-head">
-          <h2 class="section-title" id="library-title"><small id="filterEyebrow">CURATED LIBRARY</small><span id="filterTitle">游戏库</span></h2>
+          <h2 class="section-title" id="library-title"><small id="filterEyebrow">精选游戏</small><span id="filterTitle">游戏库</span></h2>
           <div class="section-summary" id="filterSummary" aria-live="polite">先选一款游戏，再点击右侧“开始游戏”。</div>
         </div>
 
@@ -1670,7 +2413,7 @@
                 </svg>
               </span>
               <span class="game-body">
-                <span class="game-meta"><span>NEON SERPENT SURGE</span><i></i><span>竞技</span></span>
+                <span class="game-meta"><span>竞技挑战 · 3 种模式</span></span>
                 <h3>霓光蛇潮</h3>
                 <p>吞噬光点，叠满连击，在越来越快的霓虹赛场里再多活一秒。</p>
                 <span class="tag-row"><span class="tag">绝境边界</span><span class="tag">无界回廊</span><span class="tag">90 秒狂飙</span></span>
@@ -1733,7 +2476,7 @@
                 </svg>
               </span>
               <span class="game-body">
-                <span class="game-meta"><span>STICKMAN BREAKOUT</span><i></i><span>动作</span></span>
+                <span class="game-meta"><span>动作闯关 · 3 大关卡</span></span>
                 <h3>火柴人：极限突围</h3>
                 <p>二段跳、近战反击与踩敌破局，穿过机关和守卫抵达三座关卡终点。</p>
                 <span class="tag-row"><span class="tag">3 大关卡</span><span class="tag">二段跳</span><span class="tag">近战反击</span></span>
@@ -1742,49 +2485,37 @@
 
             <article class="game-card upcoming" data-kind="upcoming">
               <div class="game-cover" aria-hidden="true">
-                <span class="cover-badge">筹备中</span>
-                <span class="placeholder-art">JUMP</span>
+                <span class="placeholder-art">节奏</span>
               </div>
               <div class="game-body">
-                <div class="game-meta"><span>COMING SOON</span><i></i><span>节奏</span></div>
+                <div class="game-meta"><span>筹备中 · 节奏闯关</span></div>
                 <h3>轨道跳跃</h3>
                 <p>踩着节拍在发光轨道间连续起跳。玩法正在打磨中。</p>
-                <div class="tag-row"><span class="tag">筹备中</span><span class="tag">暂不可玩</span></div>
               </div>
             </article>
 
             <article class="game-card upcoming" data-kind="upcoming">
               <div class="game-cover" aria-hidden="true">
-                <span class="cover-badge">筹备中</span>
-                <span class="placeholder-art">FISH</span>
+                <span class="placeholder-art">休闲</span>
               </div>
               <div class="game-body">
-                <div class="game-meta"><span>COMING SOON</span><i></i><span>休闲</span></div>
+                <div class="game-meta"><span>筹备中 · 休闲探索</span></div>
                 <h3>像素钓鱼</h3>
                 <p>在安静的水域里寻找稀有鱼群。玩法正在打磨中。</p>
-                <div class="tag-row"><span class="tag">筹备中</span><span class="tag">暂不可玩</span></div>
               </div>
             </article>
           </div>
 
           <aside class="selection-panel" id="selectionPanel" data-selected="false" aria-labelledby="selectionTitle">
-            <p class="panel-kicker">Your selection</p>
-            <h2 class="selection-title" id="selectionTitle">等待选择</h2>
-            <p class="selection-description" id="selectionDescription">从左侧游戏库选择一款可玩的游戏，这里会显示玩法信息和开始按钮。</p>
+            <p class="panel-kicker">游戏详情</p>
+            <h2 class="selection-title" id="selectionTitle">请选择游戏</h2>
+            <p class="selection-description" id="selectionDescription">从左侧选择一款游戏，再点击下方按钮开始。</p>
 
             <button class="start-button" id="startButton" type="button" disabled>
               <span id="startButtonLabel">请先选择游戏</span>
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"></path></svg>
             </button>
-            <p class="selection-footnote" id="selectionFootnote">选择后点击按钮，即可进入游戏菜单。</p>
-
-            <div class="selection-visual" aria-hidden="true">
-              <span class="empty-orbit"></span>
-              <span class="selected-preview">
-                <span class="preview-icon" id="previewIcon"><i></i><i></i><i></i></span>
-                <span><strong id="previewTitle">霓光蛇潮 · 已就位</strong><span id="previewCopy">三种模式已准备完成<br>下一站：霓虹赛场</span></span>
-              </span>
-            </div>
+            <p class="selection-status"><span class="status-dot"></span><span id="previewTitle">尚未选择游戏</span></p>
 
             <ul class="selection-data" id="selectionData" hidden>
               <li><strong id="statValue1">3</strong><span id="statLabel1">游戏模式</span></li>
@@ -1796,17 +2527,15 @@
 
         <div class="shelf-note">
           <div>
-            <strong>下一款游戏，正在路上。</strong>
-            <p>筹备中的条目只展示开发方向，不会误导你进入不可玩的页面。</p>
+            <strong>更多原创小游戏正在制作中，敬请期待。</strong>
           </div>
-          <span class="note-code">ONE POCKET / ENDLESS PLAY</span>
         </div>
       </section>
     </main>
 
     <footer>
       <span>© 2026 FunPocket 游戏厅 · 轻量网页游戏集合</span>
-      <span>PORTAL BUILD 1.3.0-RC.1</span>
+      <span>2 款可玩 · 本地记录</span>
     </footer>
   </div>
 
@@ -1819,45 +2548,39 @@
           title: "霓光蛇潮",
           description: "吞噬光点，叠满连击，在越来越快的霓虹赛场里再多活一秒。支持键盘、触屏与本地最高分。",
           path: "games/neon-serpent/index.html",
-          previewTitle: "霓光蛇潮 · 已就位",
-          previewCopy: "三种模式已准备完成<br>下一站：霓虹赛场",
-          previewGlyph: "",
           stats: [["3", "游戏模式"], ["5×", "最高连击"], ["90s", "冲刺挑战"]]
         },
         "stickman-breakout": {
           title: "火柴人：极限突围",
           description: "单人横向动作闯关。二段跳、挥击与踩敌，穿越机关仓库和天际塔，完成三关极限突围。",
           path: "games/stickman-breakout/index.html",
-          previewTitle: "火柴人：极限突围 · 已就位",
-          previewCopy: "三关战斗路线已载入<br>下一站：天际塔",
-          previewGlyph: "⚔",
           stats: [["3", "原创关卡"], ["2×", "二段跳跃"], ["J/K", "近战反击"]]
         }
       };
 
       const FILTER_COPY = {
         home: {
-          eyebrow: "CURATED LIBRARY",
+          eyebrow: "精选游戏",
           title: "游戏库",
           summary: "先选一款游戏，再点击右侧“开始游戏”。"
         },
         all: {
-          eyebrow: "ALL GAMES",
+          eyebrow: "完整收藏",
           title: "全部游戏",
           summary: "查看已上线游戏和正在筹备的新作。"
         },
         competitive: {
-          eyebrow: "COMPETITIVE PLAY",
+          eyebrow: "反应与高分",
           title: "竞技挑战",
           summary: "专注于反应、节奏与高分追逐的可玩游戏。"
         },
         action: {
-          eyebrow: "ACTION STAGE",
+          eyebrow: "原创关卡",
           title: "动作闯关",
           summary: "移动、跳跃、攻击，在原创关卡中一路突围。"
         },
         upcoming: {
-          eyebrow: "IN DEVELOPMENT",
+          eyebrow: "开发中",
           title: "即将上线",
           summary: "这些新作仍在筹备中，暂不提供开始入口。"
         }
@@ -1870,10 +2593,7 @@
       const selectionTitle = document.getElementById("selectionTitle");
       const selectionDescription = document.getElementById("selectionDescription");
       const selectionData = document.getElementById("selectionData");
-      const selectionFootnote = document.getElementById("selectionFootnote");
-      const previewIcon = document.getElementById("previewIcon");
       const previewTitle = document.getElementById("previewTitle");
-      const previewCopy = document.getElementById("previewCopy");
       const statValues = [1, 2, 3].map(index => document.getElementById(`statValue${index}`));
       const statLabels = [1, 2, 3].map(index => document.getElementById(`statLabel${index}`));
       const startButton = document.getElementById("startButton");
@@ -1896,22 +2616,18 @@
         selectionPanel.dataset.game = game ? id : "";
 
         if (!game) {
-          selectionTitle.textContent = "等待选择";
-          selectionDescription.textContent = "从左侧游戏库选择一款可玩的游戏，这里会显示玩法信息和开始按钮。";
+          selectionTitle.textContent = "请选择游戏";
+          selectionDescription.textContent = "从左侧选择一款游戏，再点击下方按钮开始。";
           startButton.disabled = true;
           startButtonLabel.textContent = "请先选择游戏";
           selectionData.hidden = true;
-          selectionFootnote.textContent = "选择后点击按钮，即可进入游戏菜单。";
+          previewTitle.textContent = "尚未选择游戏";
           return;
         }
 
         selectionTitle.textContent = game.title;
         selectionDescription.textContent = game.description;
-        previewTitle.textContent = game.previewTitle;
-        previewCopy.innerHTML = game.previewCopy;
-        previewIcon.innerHTML = game.previewGlyph
-          ? `<span class="preview-glyph" aria-hidden="true">${game.previewGlyph}</span>`
-          : "<i></i><i></i><i></i>";
+        previewTitle.textContent = `${game.title} · 已准备就绪`;
         game.stats.forEach((stat, index) => {
           statValues[index].textContent = stat[0];
           statLabels[index].textContent = stat[1];
@@ -1919,7 +2635,6 @@
         startButton.disabled = false;
         startButtonLabel.textContent = "开始游戏";
         selectionData.hidden = false;
-        selectionFootnote.textContent = "点击后将进入游戏菜单，可随时返回游戏厅。";
 
         if (window.matchMedia("(max-width: 760px)").matches) {
           const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

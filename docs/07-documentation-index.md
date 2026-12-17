@@ -20,6 +20,9 @@
 | [门户需求规格](./12-portal-requirements.md) | 根入口门户、导航与选择流程 | 当前 |
 | [门户验收清单](./12a-portal-acceptance-checklist.md) | PORTAL-AC-001 至 PORTAL-AC-029 | 已执行 |
 | [门户开发报告](./13-portal-development-report.md) | 门户实现、迁移、打包与自测 | 当前候选 |
+| [桌面适配与 GitHub 需求](./17-desktop-fit-github-requirements.md) | 首屏几何、Git 仓库、CI、Pages | 当前 |
+| [桌面适配与 GitHub 验收清单](./17a-desktop-fit-github-acceptance-checklist.md) | FIT-GH-AC-001 至 038 | 待独立 QA |
+| [桌面适配与 GitHub 开发报告](./18-fit-github-development-report.md) | 根因、修复前后数据、提交与远端步骤 | 当前 |
 
 ## 技术与开发
 
@@ -28,6 +31,7 @@
 | [技术设计](./02b-technical-design.md) | 架构、循环、状态、碰撞、存档和测试桥 | 当前 |
 | [开发交付报告](./03-development-report.md) | 初始实现与开发自测 | 历史阶段记录 |
 | [开发修复报告](./05-fix-report.md) | 缺陷修复和受限测试补强 | 当前 |
+| [GitHub 变更与部署指南](./github-workflow.md) | 分支、PR、Actions、Pages、域名与回滚 | 当前 |
 
 ## 测试与质量
 
@@ -44,10 +48,11 @@
 | 文档 | 用途 | 状态 |
 | --- | --- | --- |
 | [README](../README.md) | 玩家入口说明和文档导航 | 当前 |
-| [VERSION](../VERSION) | 当前版本 `1.0.0-rc.1` | 当前 |
+| [VERSION](../VERSION) | 当前版本 `1.2.0-rc.1` | 当前 |
 | [CHANGELOG](../CHANGELOG.md) | 版本变更 | 当前 |
-| [候选版本发布说明](./release-notes-v1.0.0-rc.1.md) | 功能、验证和回滚说明 | 当前 |
-| [门户候选版本发布说明](./release-notes-v1.1.0-rc.1.md) | 门户改版内容、包与更新方法 | 当前候选 |
+| [候选版本发布说明](./release-notes-v1.0.0-rc.1.md) | 功能、验证和回滚说明 | 历史版本 |
+| [门户候选版本发布说明](./release-notes-v1.1.0-rc.1.md) | 门户改版内容、包与更新方法 | 历史版本 |
+| [桌面适配与 GitHub 发布说明](./release-notes-v1.2.0-rc.1.md) | 桌面首屏和自动发布能力 | 当前候选 |
 | [已知问题](./known-issues.md) | 人工验证条件和兼容性边界 | 当前 |
 | [发布目录说明](../release/README.md) | 正式包、校验值和归档规则 | 模板 |
 

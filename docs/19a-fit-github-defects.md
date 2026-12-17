@@ -4,7 +4,7 @@
 
 | 编号 | 级别 | 状态 | 标题 |
 | --- | --- | --- | --- |
-| QA-FG-001 | P1 | 待修复 | 本地 Git 提交暴露企业邮箱 |
+| QA-FG-001 | P1 | 已关闭-回归通过 | 本地 Git 提交暴露企业邮箱 |
 | QA-FG-002 | 外部阻塞 | 阻塞 | 缺少 GitHub 远端与凭据，无法 push/运行真实 Actions |
 | QA-FG-003 | 外部阻塞 | 阻塞 | 无 GitHub Pages 公网地址，无法执行 Pages 公网闭环 |
 
@@ -14,13 +14,13 @@
 
 - **严重级别**：P1（公开前的隐私风险）
 - **所属项**：FIT-GH-AC-023
-- **状态**：待修复
+- **状态**：已关闭-回归通过
 - **证据**：`git show -s` 显示两笔提交的 author 与 committer 均为 `wangguoliang <[redacted-enterprise-email]>`：
   - `c6e7667bcceac5cb9654cd290b30018c2a59cdf7`
   - `7e2827da5a790916a228048bf194b2706b7e7be0`
 - **影响**：GitHub 免费 Pages 通常要求仓库公开；push 后企业邮箱会写入公开提交历史，可能被采集。
-- **修复要求**：在尚未 push 前，使用 GitHub noreply 邮箱或其他用户认可的公开邮箱重写这两笔提交的作者和提交者信息，并同步更新文档中的提交哈希。
-- **验证要求**：重写后重新执行 `git show -s` 确认不含企业邮箱，且跟踪文件、提交内容和构建结果不回归。
+- **修复结果**：用户确认为个人仓库，并指定公开邮箱 `wangguoliang0529@163.com`。该邮箱仅写入 `D:\codex_game` 的仓库级配置，全局配置仍保留公司邮箱；全部尚未推送的提交已重写并清理旧对象。
+- **回归证据**：`git log --all` 中所有 author/committer 均为 `wangguoliang <wangguoliang0529@163.com>`；`git show --format=fuller` 与对象清理结果见 `docs/20-fit-github-fix-report.md`。
 
 ## QA-FG-002：缺少 GitHub 远端与凭据
 

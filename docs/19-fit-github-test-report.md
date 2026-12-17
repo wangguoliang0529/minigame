@@ -2,7 +2,7 @@
 
 ## 1. 结论
 
-**产品布局与本地 GitHub 工作流通过；首次 push 前需修复 1 个 P1 提交隐私问题；远端创建、推送与 Pages 上线仍阻塞。**
+**产品布局与本地 GitHub 工作流通过；首次 push 前发现的 1 个 P1 提交隐私问题已修复关闭；远端创建、推送与 Pages 上线仍阻塞。**
 
 本次验证版本：`1.2.0-rc.1`  
 独立测试日期：2026-12-17
@@ -14,7 +14,7 @@
 - 稳定触控、增益、分享、桌面几何回归：全部通过。
 - `npm run test:ci`：退出码 0。
 - 未关闭 P0 产品/工作流缺陷：0。
-- 未关闭 P1：1，`QA-FG-001`，本地提交暴露企业邮箱，必须在 push 前处理。
+- 未关闭 P1：0。`QA-FG-001` 已通过将本仓库提交身份重写为个人公开邮箱关闭。
 - 远端创建、push、真实 Actions 和 GitHub Pages 公网：3 项阻塞，原因是当前无 GitHub 凭据、CLI 和 remote。
 
 本报告依据本轮重新执行当前文件的输出，不采用开发报告中的“通过”结论作为证据。
@@ -97,7 +97,7 @@ node tools/layout-fit-test.mjs --label qa-independent --output docs/qa-evidence/
 
 QA 在 `D:\codex_game\.qa-revert-temp` 创建临时本地克隆，不修改主工作树：
 
-1. 对提交 `7e2827d` 执行 `git revert --no-edit`，成功生成回滚提交。
+1. 对重写前的等价提交 `7e2827d` 执行 `git revert --no-edit`，成功生成回滚提交；当前历史对应提交为 `b62bb94`。
 2. 执行 `npm run build`，成功生成发布目录与 ZIP。
 3. 执行 `node tools/check-html-syntax.mjs`，4 个页面通过。
 4. 删除临时克隆。
@@ -130,7 +130,7 @@ QA 在 `D:\codex_game\.qa-revert-temp` 创建临时本地克隆，不修改主�
 | FIT-GH-AC-020 | P1 | 通过 | 修复前 JSON 与 QA 独立 after JSON、截图齐全 |
 | FIT-GH-AC-021 | P0 | 通过 | `.gitignore` 与 `git check-ignore -v` 覆盖全部要求对象 |
 | FIT-GH-AC-022 | P0 | 通过 | 分支 `main`，两笔项目提交，工作区干净 |
-| FIT-GH-AC-023 | P0 | **失败** | 文件正文无密钥模式，但两笔提交 author/committer 均为企业邮箱 `[redacted-enterprise-email]`，存在公开仓库隐私泄露风险 |
+| FIT-GH-AC-023 | P0 | 通过 | 修复后所有提交 author/committer 均为本仓库公开身份 `wangguoliang <wangguoliang0529@163.com>`，不再含企业邮箱或 noreply 占位地址 |
 | FIT-GH-AC-024 | P1 | 通过 | `release/`、ZIP、证据目录均未被 `git ls-files` 跟踪 |
 | FIT-GH-AC-025 | P0 | 通过 | `ci.yml`：push/PR/manual，windows-latest，Node 20 |
 | FIT-GH-AC-026 | P0 | 通过 | CI 含 build、syntax、portal、game、targeted、extra、share、layout |
@@ -151,8 +151,8 @@ QA 在 `D:\codex_game\.qa-revert-temp` 创建临时本地克隆，不修改主�
 
 - 当前版本：`1.2.0-rc.1`
 - 当前分支：`main`
-- 当前提交：`7e2827da5a790916a228048bf194b2706b7e7be0`
-- 根提交：`c6e7667bcceac5cb9654cd290b30018c2a59cdf7`
+- 身份修复后提交：`b62bb94e747ddf35ad17f9dddca0354d6b9aa3ff`
+- 身份修复后根提交：`f952ba5ada2eb350105720381e17b8d81a1e48a0`
 - 跟踪文件：60
 - 当前发布 ZIP：`release/funpocket-site-v1.2.0-rc.1.zip`
 - 本次 QA 重建 ZIP SHA-256：`ed210b64c55fe3ab3503169cb2dc0fc0231867f7ca110e8f135d3b5d2a7ce8ed`
@@ -164,9 +164,9 @@ ZIP 哈希会随 manifest 的生成时间变化，上传或归档时以同目录
 
 ## 6. 风险与发布建议
 
-### 阻塞 push 的 P1
+### 已关闭的 P1
 
-`QA-FG-001`：两笔本地提交的作者和提交者均使用企业邮箱。由于免费 GitHub Pages 通常要求公开仓库，必须先把邮箱改为 GitHub noreply 或用户明确认可的公开邮箱，并重写尚未推送的提交；该操作完成后复核新提交哈希。
+`QA-FG-001`：最初两笔本地提交沿用了企业邮箱。项目确认使用个人仓库后，已将 `D:\codex_game` 的仓库级身份改为 `wangguoliang <wangguoliang0529@163.com>`，并重写全部尚未推送的提交；全局公司身份未改变。最终身份复核与文档同步见 `docs/20-fit-github-fix-report.md`。
 
 ### 外部阻塞
 
@@ -180,7 +180,7 @@ ZIP 哈希会随 manifest 的生成时间变化，上传或归档时以同目录
 
 **QA 建议：**
 
-1. 先重写提交邮箱并复核 Git 历史。
-2. 再创建 GitHub 空仓库、push、启用 Pages。
+1. 提交邮箱和工作流本地验证已经完成。
+2. 创建 GitHub 空仓库、push、启用 Pages。
 3. Actions 和 Pages 公网通过前，不宣称 GitHub 自动发布已上线。
 

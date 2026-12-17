@@ -88,9 +88,9 @@ GitHub 本地仓库、CI 和 GitHub Pages 自动部署工作流已经准备完�
 ## 5. Git 与仓库边界
 
 - 分支：`main`
-- 根提交：`f0869cf`（`feat: establish FunPocket portal and GitHub delivery workflow`）
-- 文档提交：`8199c87`（`docs: record desktop fit results and GitHub delivery guide`）
-- 提交身份：`wangguoliang <wangguoliang@users.noreply.github.com>`（公开安全的 GitHub noreply 身份；两笔尚未推送的初稿提交已重写）
+- 根提交：`f952ba5`（`feat: establish FunPocket portal and GitHub delivery workflow`）
+- 文档提交：`5210ea5`（`docs: record desktop fit results and GitHub delivery guide`）
+- 提交身份：`wangguoliang <wangguoliang0529@163.com>`（仅本仓库覆盖的公开个人邮箱；全局身份仍为公司配置）
 - 初始提交文件数：58
 - `.gitignore` 排除了工作区其它项目、本地配置、发布目录、ZIP、浏览器证据和日志。
 - 已扫描暂存内容，未发现 GitHub Token、CloudBase Secret、私钥或密码模式。

@@ -1,0 +1,33 @@
+# 与 FunPocket 无关的本地工作区目录
+/advanced-ranking-lab/
+/recommendation-platform/
+/output/
+/resume_edit/
+/resume_review_pages/
+/resume_review.pdf
+/wangguoliang_assets/
+/wangguoliang_pdf_pages/
+/desktop-smoke.png
+/mobile-smoke.png
+
+# 构建产物与浏览器证据
+/release/
+/docs/evidence/
+/docs/qa-evidence/
+/docs/local-evidence/
+/docs/portal-evidence/
+/docs/fit-github-evidence/
+*.zip
+*.sha256
+
+# 本地工具、密钥、日志和临时文件
+/.agents/
+/.codex/
+/.aws/
+/node_modules/
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

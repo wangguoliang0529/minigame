@@ -3,11 +3,16 @@ import { projectPath } from "./test-paths.mjs";
 
 const pages = [
   { label: "portal", path: projectPath("index.html") },
-  { label: "game", path: projectPath("games", "neon-serpent", "index.html") },
+  { label: "snake", path: projectPath("games", "neon-serpent", "index.html") },
+  { label: "stickman", path: projectPath("games", "stickman-breakout", "index.html") },
   { label: "release-portal", path: projectPath("release", "wechat-web", "index.html") },
   {
-    label: "release-game",
+    label: "release-snake",
     path: projectPath("release", "wechat-web", "games", "neon-serpent", "index.html")
+  },
+  {
+    label: "release-stickman",
+    path: projectPath("release", "wechat-web", "games", "stickman-breakout", "index.html")
   }
 ];
 
@@ -27,11 +32,11 @@ for (const page of pages) {
     }
 
     if (page.label === "portal" || page.label === "release-portal") {
-      if (!html.includes("games/neon-serpent/index.html")) {
-        throw new Error("Portal does not reference the game sub-route");
+      if (!html.includes("games/neon-serpent/index.html") || !html.includes("games/stickman-breakout/index.html")) {
+        throw new Error("Portal does not reference both game sub-routes");
       }
     }
-    if (page.label === "game" || page.label === "release-game") {
+    if (["snake", "stickman", "release-snake", "release-stickman"].includes(page.label)) {
       if (!html.includes("../../index.html")) {
         throw new Error("Game does not include the relative return-to-portal link");
       }

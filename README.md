@@ -2,21 +2,22 @@
 
 把轻量、即点即玩的网页游戏装进口袋。根入口是游戏门户，用户可通过导航筛选并选择游戏，再点击“开始游戏”进入。
 
-当前版本：`1.2.0-rc.1`  
-当前状态：CloudBase 线上门户已通过验收；GitHub 自动发布工作流已准备，等待远端仓库首次推送。
+当前版本：`1.3.0-rc.1`
+
+当前状态：GitHub Pages 已自动发布门户与两款可玩游戏；CloudBase 旧地址保留为过渡入口。
 
 ## 直接运行
 
-双击根目录下的 [index.html](./index.html) 打开 FunPocket 游戏厅。选择《霓光蛇潮》并点击“开始游戏”，即可进入 `games/neon-serpent/index.html`。
+双击根目录下的 [index.html](./index.html) 打开 FunPocket 游戏厅。选择《霓光蛇潮》或《火柴人：极限突围》并点击“开始游戏”，即可进入对应游戏；每款游戏都可返回游戏厅。
 
 游戏本体没有外部脚本、字体、图片或样式依赖。Node.js 只用于运行自动化浏览器测试。
 
 ## 门户结构
 
-- 导航：首页、全部游戏、竞技挑战、即将上线。
-- 游戏库：《霓光蛇潮》是当前唯一可玩游戏，其余条目明确标注“筹备中”。
+- 导航：首页、全部游戏、竞技挑战、动作闯关、即将上线。
+- 游戏库：已有《霓光蛇潮》《火柴人：极限突围》两款可玩游戏，另有两个明确标注“筹备中”的条目。
 - 选择流程：进入门户时开始按钮禁用；选择游戏后才可点击“开始游戏”。
-- 游戏页：保留三种模式，并增加“返回游戏厅”入口。
+- 游戏页：两款游戏均可独立离线运行，并保留“返回游戏厅”入口。
 
 ## 玩法
 
@@ -29,6 +30,19 @@
 | 90 秒狂飙 | 90 秒倒计时抢分，速度更快 |
 
 光点、耀光点、棱光护盾、缓速力场和双倍加成会改变分数或生存能力。每收集 4 个物品提升一级，速度增加并生成新障碍。
+
+### 火柴人：极限突围
+
+原创单人横向动作闯关，包含“训练天台”“机关仓库”“天际塔”三个关卡。玩家可移动、二段跳、近战攻击和踩敌，躲避尖刺与坑洞，借助普通及移动平台收集芯片并抵达传送门。
+
+| 操作 | 键盘 | 手机 |
+| --- | --- | --- |
+| 左右移动 | `A/D`、`←/→` | 左 / 右 |
+| 跳跃与二段跳 | `W`、`↑`、`Space` | 跳跃 |
+| 近战攻击 | `J`、`K` | 攻 |
+| 暂停 / 继续 | `P`、`Escape` | Ⅱ |
+
+玩家有 3 点生命、受击无敌和检查点复活；得分由芯片、击败敌人、过关奖励与时间奖励组成，最佳总分和最快通关保存在浏览器本地。
 
 ## 操作
 
@@ -43,22 +57,24 @@
 
 ## 当前验证状态
 
-- 门户独立回归：19 / 19 通过。
-- QA 主回归：30 / 30 通过。
-- 桌面首屏几何回归：1280×800、1366×768 均通过，完整棋盘无需滚动。
+- 门户独立回归：24 / 24 通过。
+- 《火柴人：极限突围》专项回归：24 / 24 通过，三关正常物理路径自动通关。
+- 《霓光蛇潮》核心回归：30 / 30 通过。
+- 桌面首屏几何回归：1280×800、1366×768 均通过，旧游戏棋盘与火柴人主画面无需滚动。
 - AC-020 障碍碰撞和 AC-021 蛇尾临界定向回归通过。
 - 发布目录在线分享测试通过。
 - 桌面 1280 × 800、移动设备模拟 375 × 812 通过。
 - 浏览器控制台未处理错误：0。
 - 已关闭缺陷：QA-D-001、QA-D-002、QA-D-003。
 
-CloudBase 当前线上入口：
+GitHub 仓库与当前主发布入口：
 
 ```text
-https://uneven-firefly-d8gfbhacf285db779-1550719633.tcloudbaseapp.com/
+https://github.com/wangguoliang0529/minigame
+https://wangguoliang0529.github.io/minigame/
 ```
 
-`funpocket.site` 自定义域名尚未绑定；GitHub Pages 工作流可在创建 GitHub 远端并启用 Pages 后作为自动发布主渠道。
+`funpocket.site` 自定义域名尚未绑定。CloudBase 旧地址仍保留上一版门户，GitHub Pages 为当前自动发布主渠道。
 
 ## 自动化测试
 
@@ -67,6 +83,7 @@ https://uneven-firefly-d8gfbhacf285db779-1550719633.tcloudbaseapp.com/
 ```powershell
 npm run test:layout
 npm run test:portal
+npm run test:stickman
 npm run test:game
 npm run test:targeted
 npm run test:extra
@@ -84,8 +101,8 @@ npm run test:ci
 codex_game/
 ├─ index.html                      FunPocket 游戏厅门户
 ├─ games/
-│  └─ neon-serpent/
-│     └─ index.html                《霓光蛇潮》游戏
+│  ├─ neon-serpent/index.html      《霓光蛇潮》
+│  └─ stickman-breakout/index.html 《火柴人：极限突围》
 ├─ README.md                       玩家与项目说明
 ├─ CHANGELOG.md                    版本变更
 ├─ VERSION                         当前候选版本
@@ -112,6 +129,9 @@ codex_game/
 - [候选版本发布说明](./docs/release-notes-v1.0.0-rc.1.md)
 - [GitHub 变更与部署指南](./docs/github-workflow.md)
 - [桌面适配与 GitHub 验收清单](./docs/17a-desktop-fit-github-acceptance-checklist.md)
+- [火柴人动作闯关需求](./docs/23-stickman-action-requirements.md)
+- [火柴人验收清单](./docs/23a-stickman-action-acceptance-checklist.md)
+- [火柴人开发报告](./docs/24-stickman-development-report.md)
 
 ## 数据与隐私
 

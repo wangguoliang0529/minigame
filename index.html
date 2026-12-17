@@ -982,6 +982,19 @@
       background: linear-gradient(145deg, #e1fff1, var(--green));
     }
 
+    .preview-icon .preview-glyph {
+      font-size: 27px;
+      line-height: 1;
+      filter: drop-shadow(0 0 9px rgba(255, 170, 92, 0.55));
+    }
+
+    .selection-panel[data-game="stickman-breakout"] .preview-icon {
+      border-color: rgba(255, 170, 92, 0.34);
+      color: var(--orange);
+      background: linear-gradient(145deg, rgba(255, 170, 92, 0.16), rgba(255, 95, 189, 0.04));
+      box-shadow: inset 0 0 22px rgba(255, 170, 92, 0.08);
+    }
+
     .selected-preview strong {
       display: block;
       margin-bottom: 4px;
@@ -1553,6 +1566,7 @@
         <button class="nav-button" type="button" data-filter="home" aria-current="page">首页</button>
         <button class="nav-button" type="button" data-filter="all">全部游戏</button>
         <button class="nav-button" type="button" data-filter="competitive">竞技挑战</button>
+        <button class="nav-button" type="button" data-filter="action">动作闯关</button>
         <button class="nav-button" type="button" data-filter="upcoming">即将上线</button>
       </nav>
 
@@ -1575,7 +1589,7 @@
               浏览游戏
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"></path></svg>
             </a>
-            <span class="hero-note"><kbd>1</kbd> 款现已可玩，更多正在筹备</span>
+            <span class="hero-note"><kbd>2</kbd> 款现已可玩，更多正在筹备</span>
           </div>
         </div>
 
@@ -1625,7 +1639,7 @@
 
         <div class="library-layout">
           <div class="game-grid" id="gameGrid">
-            <button class="game-card playable" type="button" data-game-id="neon-serpent" data-kind="playable" aria-pressed="false">
+            <button class="game-card playable" type="button" data-game-id="neon-serpent" data-kind="playable" data-category="competitive" aria-pressed="false">
               <span class="game-cover" aria-hidden="true">
                 <span class="cover-badge">现已可玩</span>
                 <svg viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice">
@@ -1660,6 +1674,69 @@
                 <h3>霓光蛇潮</h3>
                 <p>吞噬光点，叠满连击，在越来越快的霓虹赛场里再多活一秒。</p>
                 <span class="tag-row"><span class="tag">绝境边界</span><span class="tag">无界回廊</span><span class="tag">90 秒狂飙</span></span>
+              </span>
+            </button>
+
+            <button class="game-card playable" type="button" data-game-id="stickman-breakout" data-kind="playable" data-category="action" aria-pressed="false">
+              <span class="game-cover" aria-hidden="true">
+                <span class="cover-badge">现已可玩</span>
+                <svg viewBox="0 0 420 210" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="stickSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#0a1830"></stop>
+                      <stop offset="1" stop-color="#22152d"></stop>
+                    </linearGradient>
+                    <linearGradient id="stickBlade" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#fff1c9"></stop>
+                      <stop offset="1" stop-color="#ffaa5c"></stop>
+                    </linearGradient>
+                    <radialGradient id="stickPortal">
+                      <stop offset="0" stop-color="#e9ffff"></stop>
+                      <stop offset=".45" stop-color="#72f4ff"></stop>
+                      <stop offset="1" stop-color="#72f4ff" stop-opacity="0"></stop>
+                    </radialGradient>
+                  </defs>
+                  <rect width="420" height="210" fill="url(#stickSky)"></rect>
+                  <g fill="#12233a" opacity=".9">
+                    <rect x="12" y="76" width="56" height="106"></rect>
+                    <rect x="80" y="42" width="48" height="140"></rect>
+                    <rect x="302" y="58" width="62" height="124"></rect>
+                    <rect x="374" y="88" width="42" height="94"></rect>
+                  </g>
+                  <g fill="#72f4ff" opacity=".22">
+                    <rect x="24" y="90" width="8" height="11"></rect><rect x="43" y="112" width="8" height="11"></rect>
+                    <rect x="94" y="60" width="8" height="11"></rect><rect x="108" y="88" width="8" height="11"></rect>
+                    <rect x="318" y="76" width="8" height="11"></rect><rect x="340" y="108" width="8" height="11"></rect>
+                  </g>
+                  <path d="M0 170h422v40H0z" fill="#091321"></path>
+                  <path d="M0 170h422" stroke="#ffaa5c" stroke-width="2" opacity=".65"></path>
+                  <circle cx="337" cy="126" r="48" fill="url(#stickPortal)" opacity=".45"></circle>
+                  <ellipse cx="337" cy="126" rx="19" ry="38" fill="none" stroke="#8dffc0" stroke-width="4"></ellipse>
+                  <g transform="translate(176 101) rotate(-10)" fill="none" stroke="#e9fff8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="0" cy="-35" r="10" fill="#e9fff8" stroke="none"></circle>
+                    <path d="M0 -23v36M0 -15l-23 11M0 -15l25 8M0 13l-18 28M0 13l20 25"></path>
+                  </g>
+                  <path d="M194 82 258 52" stroke="url(#stickBlade)" stroke-width="7" stroke-linecap="round"></path>
+                  <path d="M202 82c20-29 48-38 73-25" fill="none" stroke="#ffaa5c" stroke-width="5" stroke-linecap="round" opacity=".55"></path>
+                  <g transform="translate(275 131)" fill="none" stroke="#ff5fbd" stroke-width="5" stroke-linecap="round">
+                    <circle cx="0" cy="-26" r="8" fill="#ff5fbd" stroke="none"></circle>
+                    <path d="M0 -17v27M0 -8l16 4M0 -8l-14 7M0 10l-13 24M0 10l14 24"></path>
+                  </g>
+                  <g fill="#ffd166">
+                    <rect x="62" y="133" width="13" height="13" rx="2" transform="rotate(45 68.5 139.5)"></rect>
+                    <rect x="239" y="29" width="12" height="12" rx="2" transform="rotate(45 245 35)"></rect>
+                  </g>
+                  <g fill="#ff526f" stroke="#ff9caa" stroke-width="1">
+                    <path d="M115 170 125 146 135 170z"></path>
+                    <path d="M134 170 144 146 154 170z"></path>
+                  </g>
+                </svg>
+              </span>
+              <span class="game-body">
+                <span class="game-meta"><span>STICKMAN BREAKOUT</span><i></i><span>动作</span></span>
+                <h3>火柴人：极限突围</h3>
+                <p>二段跳、近战反击与踩敌破局，穿过机关和守卫抵达三座关卡终点。</p>
+                <span class="tag-row"><span class="tag">3 大关卡</span><span class="tag">二段跳</span><span class="tag">近战反击</span></span>
               </span>
             </button>
 
@@ -1704,15 +1781,15 @@
             <div class="selection-visual" aria-hidden="true">
               <span class="empty-orbit"></span>
               <span class="selected-preview">
-                <span class="preview-icon"><i></i><i></i><i></i></span>
-                <span><strong>霓光蛇潮 · 已就位</strong><span>三种模式已准备完成<br>下一站：霓虹赛场</span></span>
+                <span class="preview-icon" id="previewIcon"><i></i><i></i><i></i></span>
+                <span><strong id="previewTitle">霓光蛇潮 · 已就位</strong><span id="previewCopy">三种模式已准备完成<br>下一站：霓虹赛场</span></span>
               </span>
             </div>
 
             <ul class="selection-data" id="selectionData" hidden>
-              <li><strong>3</strong><span>游戏模式</span></li>
-              <li><strong>5×</strong><span>最高连击</span></li>
-              <li><strong>90s</strong><span>冲刺挑战</span></li>
+              <li><strong id="statValue1">3</strong><span id="statLabel1">游戏模式</span></li>
+              <li><strong id="statValue2">5×</strong><span id="statLabel2">最高连击</span></li>
+              <li><strong id="statValue3">90s</strong><span id="statLabel3">冲刺挑战</span></li>
             </ul>
           </aside>
         </div>
@@ -1729,7 +1806,7 @@
 
     <footer>
       <span>© 2026 FunPocket 游戏厅 · 轻量网页游戏集合</span>
-      <span>PORTAL BUILD 1.2.0-RC.1</span>
+      <span>PORTAL BUILD 1.3.0-RC.1</span>
     </footer>
   </div>
 
@@ -1741,7 +1818,20 @@
         "neon-serpent": {
           title: "霓光蛇潮",
           description: "吞噬光点，叠满连击，在越来越快的霓虹赛场里再多活一秒。支持键盘、触屏与本地最高分。",
-          path: "games/neon-serpent/index.html"
+          path: "games/neon-serpent/index.html",
+          previewTitle: "霓光蛇潮 · 已就位",
+          previewCopy: "三种模式已准备完成<br>下一站：霓虹赛场",
+          previewGlyph: "",
+          stats: [["3", "游戏模式"], ["5×", "最高连击"], ["90s", "冲刺挑战"]]
+        },
+        "stickman-breakout": {
+          title: "火柴人：极限突围",
+          description: "单人横向动作闯关。二段跳、挥击与踩敌，穿越机关仓库和天际塔，完成三关极限突围。",
+          path: "games/stickman-breakout/index.html",
+          previewTitle: "火柴人：极限突围 · 已就位",
+          previewCopy: "三关战斗路线已载入<br>下一站：天际塔",
+          previewGlyph: "⚔",
+          stats: [["3", "原创关卡"], ["2×", "二段跳跃"], ["J/K", "近战反击"]]
         }
       };
 
@@ -1761,6 +1851,11 @@
           title: "竞技挑战",
           summary: "专注于反应、节奏与高分追逐的可玩游戏。"
         },
+        action: {
+          eyebrow: "ACTION STAGE",
+          title: "动作闯关",
+          summary: "移动、跳跃、攻击，在原创关卡中一路突围。"
+        },
         upcoming: {
           eyebrow: "IN DEVELOPMENT",
           title: "即将上线",
@@ -1776,6 +1871,11 @@
       const selectionDescription = document.getElementById("selectionDescription");
       const selectionData = document.getElementById("selectionData");
       const selectionFootnote = document.getElementById("selectionFootnote");
+      const previewIcon = document.getElementById("previewIcon");
+      const previewTitle = document.getElementById("previewTitle");
+      const previewCopy = document.getElementById("previewCopy");
+      const statValues = [1, 2, 3].map(index => document.getElementById(`statValue${index}`));
+      const statLabels = [1, 2, 3].map(index => document.getElementById(`statLabel${index}`));
       const startButton = document.getElementById("startButton");
       const startButtonLabel = document.getElementById("startButtonLabel");
       const filterEyebrow = document.getElementById("filterEyebrow");
@@ -1793,6 +1893,7 @@
 
         const game = id ? GAMES[id] : null;
         selectionPanel.dataset.selected = String(Boolean(game));
+        selectionPanel.dataset.game = game ? id : "";
 
         if (!game) {
           selectionTitle.textContent = "等待选择";
@@ -1806,6 +1907,15 @@
 
         selectionTitle.textContent = game.title;
         selectionDescription.textContent = game.description;
+        previewTitle.textContent = game.previewTitle;
+        previewCopy.innerHTML = game.previewCopy;
+        previewIcon.innerHTML = game.previewGlyph
+          ? `<span class="preview-glyph" aria-hidden="true">${game.previewGlyph}</span>`
+          : "<i></i><i></i><i></i>";
+        game.stats.forEach((stat, index) => {
+          statValues[index].textContent = stat[0];
+          statLabels[index].textContent = stat[1];
+        });
         startButton.disabled = false;
         startButtonLabel.textContent = "开始游戏";
         selectionData.hidden = false;
@@ -1829,17 +1939,21 @@
           }
         });
 
-        const showPlayable = activeFilter !== "upcoming";
         const showUpcoming = activeFilter === "home" || activeFilter === "all" || activeFilter === "upcoming";
-        playableCards.forEach(card => { card.hidden = !showPlayable; });
+        playableCards.forEach(card => {
+          const showPlayable = activeFilter !== "upcoming"
+            && (activeFilter === "home" || activeFilter === "all" || card.dataset.category === activeFilter);
+          card.hidden = !showPlayable;
+        });
         upcomingCards.forEach(card => { card.hidden = !showUpcoming; });
 
-        if (activeFilter === "upcoming") setSelected(null);
+        const selectedCard = selectedId ? playableCards.find(card => card.dataset.gameId === selectedId) : null;
+        if (activeFilter === "upcoming" || (selectedCard && selectedCard.hidden)) setSelected(null);
 
         const copy = FILTER_COPY[activeFilter];
         filterEyebrow.textContent = copy.eyebrow;
         filterTitle.textContent = copy.title;
-        const visibleCount = activeFilter === "competitive" ? 1 : activeFilter === "upcoming" ? upcomingCards.length : playableCards.length + upcomingCards.length;
+        const visibleCount = [...playableCards, ...upcomingCards].filter(card => !card.hidden).length;
         filterSummary.textContent = `${copy.summary} 当前显示 ${visibleCount} 项。`;
       }
 

@@ -27,6 +27,9 @@ const rootUrl = baseUrlArg
 const gameUrl = baseUrlArg
   ? new URL("games/neon-serpent/index.html", rootUrl.href.endsWith("/") ? rootUrl.href : `${rootUrl.href}/`)
   : new URL(pathToFileURL(join(projectRoot, "games/neon-serpent/index.html")).href);
+const stickUrl = baseUrlArg
+  ? new URL("games/stickman-breakout/index.html", rootUrl.href.endsWith("/") ? rootUrl.href : `${rootUrl.href}/`)
+  : new URL(pathToFileURL(join(projectRoot, "games/stickman-breakout/index.html")).href);
 const debugPort = 9700 + Math.floor(Math.random() * 180);
 const profileDir = join(tmpdir(), `funpocket-layout-${process.pid}-${Date.now()}`);
 const sleep = ms => new Promise(resolveDelay => setTimeout(resolveDelay, ms));
@@ -196,6 +199,37 @@ function gameMeasurement(cdp) {
   })()`);
 }
 
+function stickmanMeasurement(cdp) {
+  return evaluate(cdp, `(() => {
+    const rect = selector => {
+      const element = document.querySelector(selector);
+      if (!element) return null;
+      const box = element.getBoundingClientRect();
+      return {
+        top: box.top,
+        bottom: box.bottom,
+        left: box.left,
+        right: box.right,
+        width: box.width,
+        height: box.height
+      };
+    };
+    return {
+      url: location.href,
+      title: document.title,
+      viewport: { width: innerWidth, height: innerHeight },
+      scrollY,
+      scrollHeight: document.documentElement.scrollHeight,
+      scrollWidth: document.documentElement.scrollWidth,
+      canvasFrame: rect('#stageShell'),
+      hud: rect('.hud'),
+      topbar: rect('.topbar'),
+      hint: rect('.bottom-hint'),
+      overlay: rect('#overlay')
+    };
+  })()`);
+}
+
 function insideViewport(rect, viewport) {
   return Boolean(rect)
     && rect.top >= -0.5
@@ -248,6 +282,10 @@ try {
     const game = await gameMeasurement(cdp);
     if (label !== "before") await screenshot(cdp, `game-${viewport.name}.png`);
 
+    await navigate(cdp, stickUrl);
+    const stickman = await stickmanMeasurement(cdp);
+    if (label !== "before") await screenshot(cdp, `stickman-${viewport.name}.png`);
+
     const portalCardPass = insideViewport(portalInitial.card, portalInitial.viewport);
     const portalStartPass = !portalSelected.startDisabled
       && insideViewport(portalSelected.startButton, portalSelected.viewport);
@@ -256,23 +294,38 @@ try {
       && Math.abs(game.canvasFrame.width - game.canvasFrame.height) <= 1
       && game.canvasFrame.width >= 520;
     const gameNoOverflowPass = game.scrollHeight <= game.viewport.height + 1;
+    const stickmanCanvasPass = insideViewport(stickman.canvasFrame, stickman.viewport)
+      && stickman.canvasFrame
+      && Math.abs(stickman.canvasFrame.width / stickman.canvasFrame.height - 16 / 9) <= 0.03
+      && stickman.canvasFrame.width >= 520;
+    const stickmanNoOverflowPass = stickman.scrollHeight <= stickman.viewport.height + 1;
     const noHorizontalOverflowPass = portalInitial.scrollWidth <= portalInitial.viewport.width
       && portalSelected.scrollWidth <= portalSelected.viewport.width
-      && game.scrollWidth <= game.viewport.width;
+      && game.scrollWidth <= game.viewport.width
+      && stickman.scrollWidth <= stickman.viewport.width;
 
     results.push({
       viewport,
       portalInitial,
       portalSelected,
       game,
+      stickman,
       checks: {
         portalCardInFirstViewport: portalCardPass,
         portalStartInFirstViewport: portalStartPass,
         gameCanvasFullyVisible: Boolean(gameCanvasPass),
         gameNoVerticalOverflow: gameNoOverflowPass,
+        stickmanCanvasFullyVisible: Boolean(stickmanCanvasPass),
+        stickmanNoVerticalOverflow: stickmanNoOverflowPass,
         noHorizontalOverflow: noHorizontalOverflowPass
       },
-      passed: portalCardPass && portalStartPass && gameCanvasPass && gameNoOverflowPass && noHorizontalOverflowPass
+      passed: portalCardPass
+        && portalStartPass
+        && gameCanvasPass
+        && gameNoOverflowPass
+        && stickmanCanvasPass
+        && stickmanNoOverflowPass
+        && noHorizontalOverflowPass
     });
   }
 
@@ -286,6 +339,7 @@ try {
     label,
     rootUrl: rootUrl.href,
     gameUrl: gameUrl.href,
+    stickUrl: stickUrl.href,
     summary,
     results,
     consoleErrors

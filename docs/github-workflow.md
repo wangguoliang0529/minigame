@@ -16,6 +16,15 @@ GitHub Pages 地址 / 后续绑定自定义域名
 
 CloudBase 当前线上地址继续保留，作为过渡和手动回滚入口。GitHub 仓库只管理 FunPocket 游戏项目，不包含工作区内其它项目、浏览器证据、ZIP 或密钥。
 
+当前项目已经完成首次远端配置：
+
+```text
+origin = https://github.com/wangguoliang0529/minigame.git
+Pages  = https://wangguoliang0529.github.io/minigame/
+```
+
+下文的首次创建步骤保留，供重新初始化仓库时参考。
+
 ## 2. 本地首次提交与推送
 
 本次已准备本地 `main` 分支和首个项目提交。由于当前机器没有 GitHub CLI、GitHub Token 或已配置的远端，首次创建仓库与 push 需要用户在 GitHub 网页或已登录的 Git 客户端完成。
@@ -136,6 +145,7 @@ npm run build
 npm run check:syntax
 npm run test:layout
 npm run test:portal
+npm run test:stickman
 npm run test:game
 npm run test:targeted
 npm run test:extra
@@ -153,7 +163,7 @@ npm run test:ci
 - **Pages deploy 403/404**：确认 Settings → Pages 的 Source 是 GitHub Actions，并检查工作流 `pages: write`、`id-token: write` 权限。
 - **Chrome 测试找不到浏览器**：在 workflow 或本机设置 `CHROME_PATH`，Windows runner 默认路径通常是 `C:\Program Files\Google\Chrome\Application\chrome.exe`。
 - **测试端口占用**：关闭残留 Chrome 或旧预览进程；CI 每次使用全新 runner。
-- **入口显示 404**：确认上传产物是 `release/wechat-web`，且根目录含 `index.html`，子目录含 `games/neon-serpent/index.html`。
+- **入口显示 404**：确认上传产物是 `release/wechat-web`，且根目录含 `index.html`，子目录含 `games/neon-serpent/index.html` 与 `games/stickman-breakout/index.html`。
 - **仍是旧版本**：等待 Pages 部署 job 完成并刷新缓存；检查当前 commit 是否为最新 `main`。
 - **自定义域名未生效**：检查 DNS、Pages 域名验证与 HTTPS 状态；DNS 传播可能需要时间。
 
@@ -176,6 +186,6 @@ CloudBase 静态托管保留部署版本历史。需要紧急恢复旧线上版�
 回滚后应重新验证：
 
 1. 根路径显示 FunPocket 游戏厅。
-2. 选择《霓光蛇潮》后能够进入游戏。
+2. 门户显示两款可玩，选择任一游戏都能进入。
 3. 游戏能够返回游戏厅。
 4. 桌面棋盘完整位于首屏，手机无横向溢出。

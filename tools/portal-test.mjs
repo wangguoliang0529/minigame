@@ -7,10 +7,12 @@ import { chromePath, projectFileUrl, projectPath, projectRoot } from "./test-pat
 const CHROME = chromePath;
 const ROOT_FILE = projectFileUrl("index.html");
 const GAME_FILE = projectFileUrl("games", "neon-serpent", "index.html");
+const STICK_FILE = projectFileUrl("games", "stickman-breakout", "index.html");
 const CHROME_PORT = 9460 + Math.floor(Math.random() * 100);
 const PREVIEW_PORT = 4310 + Math.floor(Math.random() * 90);
 const HTTP_ROOT = `http://127.0.0.1:${PREVIEW_PORT}/`;
 const HTTP_GAME = `${HTTP_ROOT}games/neon-serpent/`;
+const HTTP_STICK = `${HTTP_ROOT}games/stickman-breakout/`;
 const PROFILE = join(tmpdir(), `funpocket-portal-${process.pid}-${Date.now()}`);
 const EVIDENCE_DIR = projectPath("docs", "portal-evidence");
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -211,8 +213,8 @@ try {
       })
     };
   })()`);
-  record("PORTAL-AC-001/002/003", "根入口、品牌与导航", initial.title.includes("FunPocket") && initial.nav.length === 4 && initial.nav[0].current === "page", initial, "P0", "portal-desktop.png");
-  record("PORTAL-AC-004", "首页显示完整游戏库", initial.playable === 1 && initial.upcoming === 2, initial, "P0");
+  record("PORTAL-AC-001/002/003", "根入口、品牌与导航", initial.title.includes("FunPocket") && initial.nav.length === 5 && initial.nav[0].current === "page", initial, "P0", "portal-desktop.png");
+  record("PORTAL-AC-004", "首页显示完整游戏库", initial.playable === 2 && initial.upcoming === 2, initial, "P0");
   record("PORTAL-AC-007", "初始未选择且开始禁用", initial.startDisabled && initial.panelSelected === "false" && initial.selectionTitle === "等待选择", initial, "P0");
   record("PORTAL-AC-011/025", "离线无外部依赖且普通入口无测试桥", initial.externalResources.length === 0 && initial.scriptSrcs === 0 && initial.styleLinks === 0 && initial.testBridge === "undefined", initial, "P0");
   record("PORTAL-AC-013", "桌面布局无横向溢出", initial.scrollWidth <= initial.width, initial, "P0");
@@ -229,6 +231,20 @@ try {
     };
   })()`);
   record("PORTAL-AC-005", "竞技挑战筛选", competitive.current === "competitive" && competitive.playable === 1 && competitive.upcoming === 0 && competitive.title === "竞技挑战", competitive, "P0");
+
+  const action = await evaluate(cdp, `(() => {
+    document.querySelector('[data-filter="action"]').click();
+    const visible = [...document.querySelectorAll('[data-kind="playable"]')].filter(card => !card.hidden);
+    return {
+      current: document.querySelector('.nav-button[aria-current="page"]')?.dataset.filter,
+      playable: visible.length,
+      visibleIds: visible.map(card => card.dataset.gameId),
+      upcoming: [...document.querySelectorAll('[data-kind="upcoming"]')].filter(card => !card.hidden).length,
+      title: document.querySelector("#filterTitle").textContent,
+      summary: document.querySelector("#filterSummary").textContent
+    };
+  })()`);
+  record("STICK-AC-002", "动作闯关筛选", action.current === "action" && action.playable === 1 && action.visibleIds[0] === "stickman-breakout" && action.upcoming === 0 && action.title === "动作闯关", action, "P0");
 
   const upcoming = await evaluate(cdp, `(() => {
     document.querySelector('[data-filter="upcoming"]').click();
@@ -284,6 +300,28 @@ try {
   })`);
   record("PORTAL-AC-019", "从游戏返回门户", returned.url === ROOT_FILE && returned.title.includes("FunPocket") && returned.startDisabled, returned, "P0");
 
+  await navigate(cdp, ROOT_FILE);
+  await evaluate(cdp, `document.querySelector('[data-game-id="stickman-breakout"]').click()`);
+  const stickSelected = await evaluate(cdp, `({
+    pressed: document.querySelector('[data-game-id="stickman-breakout"]').getAttribute("aria-pressed"),
+    snakePressed: document.querySelector('[data-game-id="neon-serpent"]').getAttribute("aria-pressed"),
+    title: document.querySelector("#selectionTitle").textContent,
+    preview: document.querySelector("#previewTitle").textContent,
+    startDisabled: document.querySelector("#startButton").disabled,
+    stats: [...document.querySelectorAll("#selectionData li")].map(item => item.innerText.replace(/\\s+/g, " ").trim())
+  })`);
+  record("STICK-AC-004/006", "门户选择火柴人游戏", stickSelected.pressed === "true" && stickSelected.snakePressed === "false" && stickSelected.title === "火柴人：极限突围" && stickSelected.preview.includes("火柴人") && !stickSelected.startDisabled && stickSelected.stats.join("|").includes("二段跳跃"), stickSelected, "P0");
+  await clickAndWaitForNavigation(cdp, `document.querySelector("#startButton").click()`);
+  const stickFile = await evaluate(cdp, `({
+    url: location.href,
+    title: document.title,
+    overlay: document.querySelector("#overlay").innerText,
+    testBridge: typeof window.__stickmanTest,
+    back: document.querySelector('.brand')?.getAttribute("href")
+  })`);
+  record("STICK-AC-005/010", "门户离线进入火柴人游戏", stickFile.url === STICK_FILE && stickFile.title.includes("火柴人：极限突围") && stickFile.overlay.includes("开始突围") && stickFile.testBridge === "undefined" && stickFile.back === "../../index.html", stickFile, "P0");
+  await clickAndWaitForNavigation(cdp, `document.querySelector('.brand').click()`);
+
   await navigate(cdp, HTTP_ROOT);
   const httpPortal = await evaluate(cdp, `({
     url: location.href,
@@ -304,6 +342,17 @@ try {
   record("PORTAL-AC-027", "HTTP 游戏子路径跳转", httpGame.url.startsWith(HTTP_GAME) && httpGame.title.includes("霓光蛇潮") && httpGame.testBridge === "undefined" && httpGame.shareHidden === false, httpGame, "P0");
   await screenshot(cdp, "portal-game-http.png");
 
+  await navigate(cdp, HTTP_ROOT);
+  await evaluate(cdp, `document.querySelector('[data-game-id="stickman-breakout"]').click()`);
+  await clickAndWaitForNavigation(cdp, `document.querySelector("#startButton").click()`);
+  const httpStick = await evaluate(cdp, `({
+    url: location.href,
+    title: document.title,
+    overlay: document.querySelector("#overlay").innerText,
+    testBridge: typeof window.__stickmanTest
+  })`);
+  record("STICK-AC-005/053", "HTTP 发布入口火柴人游戏", httpStick.url.startsWith(HTTP_STICK) && httpStick.title.includes("火柴人：极限突围") && httpStick.overlay.includes("开始突围") && httpStick.testBridge === "undefined", httpStick, "P0");
+
   await navigate(cdp, `${HTTP_GAME}index.html?test=1`);
   const testBridge = await evaluate(cdp, `({
     type: typeof window.__neonSerpentTest,
@@ -311,6 +360,15 @@ try {
     mode: window.__neonSerpentTest?.snapshot().mode
   })`);
   record("PORTAL-AC-022", "测试桥仅在游戏测试入口启用", testBridge.type === "object" && testBridge.state === "menu" && testBridge.mode === "classic", testBridge, "P1");
+
+  await navigate(cdp, `${HTTP_STICK}index.html?test=1`);
+  const stickTestBridge = await evaluate(cdp, `({
+    type: typeof window.__stickmanTest,
+    state: window.__stickmanTest?.snapshot().state,
+    level: window.__stickmanTest?.snapshot().levelIndex,
+    protectedFromNeon: typeof window.__neonSerpentTest
+  })`);
+  record("STICK-AC-060", "火柴人测试桥隔离", stickTestBridge.type === "object" && stickTestBridge.state === "menu" && stickTestBridge.level === 0 && stickTestBridge.protectedFromNeon === "undefined", stickTestBridge, "P1");
 
   await cdp.send("Emulation.setDeviceMetricsOverride", {
     width: 375,
@@ -372,7 +430,7 @@ try {
     liveRegion: document.querySelector("#filterSummary").getAttribute("aria-live"),
     focusableCards: [...document.querySelectorAll("button.game-card")].filter(card => !card.disabled).length
   })`);
-  record("PORTAL-AC-015", "可访问语义与键盘控件", semantics.navButtons.length === 4 && semantics.cardPressed === "true" && semantics.startDisabled === false && semantics.liveRegion === "polite" && semantics.focusableCards === 1, semantics, "P1");
+  record("PORTAL-AC-015", "可访问语义与键盘控件", semantics.navButtons.length === 5 && semantics.cardPressed === "true" && semantics.startDisabled === false && semantics.liveRegion === "polite" && semantics.focusableCards === 2, semantics, "P1");
 
   record("PORTAL-AC-017/020/021", "门户测试过程控制台稳定", consoleErrors.length === 0, consoleErrors, "P1");
 
@@ -384,8 +442,10 @@ try {
       mobile: "375x812",
       rootFile: ROOT_FILE,
       gameFile: GAME_FILE,
+      stickFile: STICK_FILE,
       httpRoot: HTTP_ROOT,
-      httpGame: HTTP_GAME
+      httpGame: HTTP_GAME,
+      httpStick: HTTP_STICK
     },
     summary: {
       total: checks.length,

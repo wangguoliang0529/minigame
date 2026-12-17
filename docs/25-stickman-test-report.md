@@ -2,12 +2,13 @@
 
 ## 1. 结论
 
-**本地游戏、门户集成和构建发布包建议放行；GitHub Actions 与 Pages 公网更新待推送。**
+**本地游戏、门户集成、构建发布包、GitHub Actions 与 Pages 公网更新均建议放行。**
 
 - 未关闭 P0 产品缺陷：0。
 - 未关闭 P1 产品缺陷：0。
-- STICK-AC-001 至 STICK-AC-056、STICK-AC-059、STICK-AC-060：通过。
-- STICK-AC-057、STICK-AC-058：阻塞，原因是通过测试的提交 `9b51f3f` 尚未 push；GitHub 公网仍为 `1.2.0-rc.1` 旧站点。
+- STICK-AC-001 至 STICK-AC-060：全部通过。
+- STICK-AC-057：GitHub CI run `50008324938` 成功。
+- STICK-AC-058：GitHub Pages run `50008324829` 成功，公网 1.3.0 门户与两款游戏均已独立复核。
 - 独立执行 `npm run test:ci` 退出码：0。
 - 独立补充边界回归：10 / 10 通过。
 
@@ -17,8 +18,9 @@
 
 | 项目 | 值 |
 | --- | --- |
-| 提交 | `9b51f3f44951e8d7d9754f42cd0bc033c29ef6c5` |
-| 分支 | `main`（领先 `origin/main` 1 个提交） |
+| 本地测试提交 | `9b51f3f44951e8d7d9754f42cd0bc033c29ef6c5` |
+| 公网发布提交 | `29323e7efe704f09ea9e5141a802c5f41d9b0fc4` |
+| 分支 | `main`，与 `origin/main` 同步 |
 | 系统 | Windows |
 | Node.js / 浏览器 | Node.js 24.14.0 / Google Chrome Headless |
 | 桌面视口 | 1280×800、1366×768 |
@@ -30,6 +32,8 @@
 | 视觉证据 | 同目录 `stickman-menu.png`、`stickman-gameplay.png`、`stickman-mobile.png`、`stickman-victory.png`、`stickman-gameover.png` |
 | 发布包 | `release/funpocket-site-v1.3.0-rc.1.zip` |
 | ZIP SHA-256 | `2be5dbca1b1179fd496e41c60826936223e953458046a9d9043f21ab8bc1d917` |
+| 公网地址 | `https://wangguoliang0529.github.io/minigame/` |
+| 公网补充证据 | `docs/stickman-evidence/qa-stickman-public.json` |
 
 ## 3. 独立执行汇总
 
@@ -117,8 +121,8 @@
 | STICK-AC-054 | P0 | 通过 | manifest games 2 项、三页 SHA 正确；ZIP 根含三页与元数据 |
 | STICK-AC-055 | P0 | 通过 | `npm run test:stickman` 24 / 24，P0/P1 失败 0 |
 | STICK-AC-056 | P0 | 通过 | `npm run test:portal` 24 / 24，两游戏选择与旧蛇路径通过 |
-| STICK-AC-057 | P0 | 阻塞 | 本机 `npm run test:ci` 已退出 0；提交 `9b51f3f` 尚未 push，真实 GitHub Actions 待主协调推送后运行 |
-| STICK-AC-058 | P0 | 阻塞 | GitHub Pages 仍需推送 `1.3.0-rc.1` 后公网验收；当前 Pages 为旧 `1.2.0-rc.1` |
+| STICK-AC-057 | P0 | 通过 | 提交 `29323e7` 已推送；GitHub CI run `50008324938` 全步骤成功，含新增火柴人回归 |
+| STICK-AC-058 | P0 | 通过 | Pages run `50008324829` 成功；公网根门户为 1.3.0，显示 2 款可玩，火柴人可进入并返回，旧蛇仍可进入 |
 | STICK-AC-059 | P1 | 通过 | VERSION/package=1.3.0-rc.1；README、CHANGELOG、发布说明、开发报告同步 |
 | STICK-AC-060 | P1 | 通过 | 门户与火柴人普通入口 `__stickmanTest=undefined`；仅 `?test=1` 存在且冻结 |
 
@@ -132,8 +136,7 @@
 ## 6. 发布建议
 
 1. **本地发布包：建议放行。** 无 P0/P1 产品缺陷，门户、新游戏与旧蛇回归通过。
-2. **建议主协调推送 `9b51f3f` 到 `origin/main`。**
-3. 等待 GitHub `CI` 与 `Deploy GitHub Pages` 成功后，再关闭 STICK-AC-057/058。
-4. 公网需复核：根门户 2 款可玩 + 2 筹备、动作闯关筛选、选择火柴人进入游戏、返回游戏厅、旧蛇仍可进入。
+2. **GitHub Actions 与 Pages：建议放行。** CI、Pages 均成功，公网 1.3.0 闭环通过。
+3. 当前外部发布阻塞为 0；保留真实手机硬件触控、物理扬声器音质等可选人工复核。
 
 本报告不是最终策划验收。

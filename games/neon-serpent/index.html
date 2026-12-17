@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#050811">
+  <meta name="format-detection" content="telephone=no, email=no, address=no">
   <meta name="description" content="霓光蛇潮是一款支持三种模式、连击与增益玩法的进阶贪吃蛇游戏。吞噬光点，挑战更高分。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="霓光蛇潮 · 进阶贪吃蛇">
@@ -44,6 +45,10 @@
       min-height: 100vh;
       margin: 0;
       overflow-x: hidden;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
       color: var(--text);
       font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
       background:
@@ -310,6 +315,8 @@
       width: 100%;
       height: 100%;
       touch-action: none;
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
     }
 
     .combo-badge {
@@ -945,6 +952,8 @@
       grid-template-rows: repeat(3, 54px);
       justify-content: center;
       gap: 7px;
+      touch-action: none;
+      -webkit-touch-callout: none;
     }
 
     .dpad-button {
@@ -957,8 +966,11 @@
       background: linear-gradient(145deg, rgba(17, 33, 51, 0.94), rgba(8, 15, 26, 0.94));
       box-shadow: inset 0 1px rgba(255, 255, 255, 0.035), 0 8px 24px rgba(0, 0, 0, 0.18);
       font-size: 19px;
-      touch-action: manipulation;
+      touch-action: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
       user-select: none;
+      -webkit-user-drag: none;
     }
 
     .dpad-button:active {
@@ -2921,6 +2933,10 @@
       canvas.addEventListener("pointerdown", handlePointerDown);
       canvas.addEventListener("pointerup", handlePointerUp);
       canvas.addEventListener("pointercancel", () => { pointerStart = null; });
+      const suppressMobileLongPress = event => event.preventDefault();
+      document.addEventListener("contextmenu", suppressMobileLongPress, { passive: false });
+      document.addEventListener("selectstart", suppressMobileLongPress, { passive: false });
+      document.addEventListener("dragstart", suppressMobileLongPress, { passive: false });
       document.addEventListener("visibilitychange", () => {
         if (document.hidden && state === "running") togglePause(true);
       });
